@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026-2027 鹿港・台南・嘉義 跨年四天三夜隨身行程表</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        html {
+            font-size: 18px;
+        }
+        @media (min-width: 640px) {
+            html {
+                font-size: 19px;
+            }
+        }
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #FAF7F2;
+            color: #1E293B;
+            line-height: 1.65;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* 上方分頁導覽列清晰水平捲動條 */
+        .nav-scrollbar {
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #94A3B8 #E7E5E4;
+        }
+        .nav-scrollbar::-webkit-scrollbar {
+            height: 7px;
+            display: block;
+        }
+        .nav-scrollbar::-webkit-scrollbar-track {
+            background: #E7E5E4;
+            border-radius: 9999px;
+            margin: 0 8px;
+        }
+        .nav-scrollbar::-webkit-scrollbar-thumb {
+            background: #64748B;
+            border-radius: 9999px;
+        }
+        .nav-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #1E3A8A;
+        }
+        /* 日系旅遊手札卡片樣式 */
+        .trip-card {
+            background: #FFFFFF;
+            border: 1px solid #E5DFD5;
+            box-shadow: 0 2px 10px -2px rgba(30, 41, 59, 0.06);
+        }
+        /* 統一規格的 Google 導航按鈕：固定寬高與右側垂直對齊 */
+        .nav-map-btn {
+            width: 104px;
+            height: 42px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            background-color: #2563EB;
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(37, 99, 235, 0.25);
+            transition: transform 0.12s ease, background-color 0.15s ease;
+        }
+        .nav-map-btn:hover {
+            background-color: #1D4ED8;
+        }
+        .nav-map-btn:active {
+            transform: scale(0.95);
+        }
+        /* 放大醒目出發時間樣式 */
+        .depart-time-badge {
+            font-size: 1.35rem;
+            line-height: 1.2;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+    </style>
+</head>
+<body class="pb-28">
+
+    <!-- 提示訊息 Toast -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-full shadow-xl text-base font-bold opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2 whitespace-nowrap">
+        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+        <span id="toast-msg">操作成功</span>
+    </div>
+
+    <!-- 自訂確認重置彈窗 (取代 confirm) -->
+    <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <h3 class="text-xl font-black text-slate-800">確定要重置所有行李勾選嗎？</h3>
+            <p class="text-base text-slate-600">這將會清除目前所有已勾選的行李項目紀錄，方便您下次出遊重新核對。</p>
+            <div class="flex justify-end gap-2.5 pt-2">
+                <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl text-base font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">取消</button>
+                <button onclick="confirmResetLuggage()" class="px-4 py-2.5 rounded-xl text-base font-bold bg-rose-600 text-white hover:bg-rose-700">確定重置</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頂部 Hero 標題區塊 -->
+    <header class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-800 text-white pt-6 pb-7 px-4 shadow-md border-b-4 border-amber-500">
+        <div class="max-w-3xl mx-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <a href="index.html" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-white/20 px-3 py-1 rounded-xl text-sm font-bold text-white transition-colors">
+                    <span>🏠 回旅遊首頁</span>
+                </a>
+                <a href="luggage.html" class="inline-flex items-center gap-1.5 bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400/40 px-3 py-1 rounded-xl text-sm font-bold text-amber-200 transition-colors">
+                    <span>🧳 開啟通用行李清單 ➔</span>
+                </a>
+            </div>
+            <div class="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/40 px-3.5 py-1 rounded-full text-sm font-bold text-amber-300 mb-2.5">
+                <span>🎆 2026-2027 跨年親子自駕行</span>
+                <span>•</span>
+                <span>四天三夜</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-snug text-white">
+                鹿港・台南・嘉義自由行
+            </h1>
+            <p class="text-blue-200 text-base sm:text-lg mt-1 font-bold">
+                2026.12.31 (四) — 2027.01.03 (日) ｜ 新竹出發
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2 text-sm font-bold">
+                <span class="bg-amber-400/20 border border-amber-300/40 px-3 py-1 rounded-lg text-amber-200">⭐ 必去／想去景點標註</span>
+                <span class="bg-emerald-400/20 border border-emerald-300/40 px-3 py-1 rounded-lg text-emerald-200">💚 必吃／想吃／必買美食</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 黏性導覽列 (附清晰水平捲動條) -->
+    <nav class="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-stone-300 shadow-xs">
+        <div class="max-w-3xl mx-auto px-2.5 pt-2.5 pb-2 flex items-center gap-2 nav-scrollbar" id="nav-bar">
+            <a href="#hotels" data-target="hotels" class="nav-pill shrink-0 px-4 py-2 rounded-xl text-sm sm:text-base font-black bg-blue-950 text-white transition-colors">
+                🏨 住宿總覽
+            </a>
+            <a href="#day1" data-target="day1" class="nav-pill shrink-0 px-4 py-2 rounded-xl text-sm sm:text-base font-bold bg-white text-slate-700 border border-stone-300 hover:bg-stone-100 transition-colors">
+                Day1 12/31鹿港
+            </a>
+            <a href="#day2" data-target="day2" class="nav-pill shrink-0 px-4 py-2 rounded-xl text-sm sm:text-base font-bold bg-white text-slate-700 border border-stone-300 hover:bg-stone-100 transition-colors">
+                Day2 1/1頑皮世界
+            </a>
+            <a href="#day3" data-target="day3" class="nav-pill shrink-0 px-4 py-2 rounded-xl text-sm sm:text-base font-bold bg-white text-slate-700 border border-stone-300 hover:bg-stone-100 transition-colors">
+                Day3 1/2安平嘉義
+            </a>
+            <a href="#day4" data-target="day4" class="nav-pill shrink-0 px-4 py-2 rounded-xl text-sm sm:text-base font-bold bg-white text-slate-700 border border-stone-300 hover:bg-stone-100 transition-colors">
+                Day4 1/3東市場檜意
+            </a>
+            <a href="luggage.html" class="shrink-0 px-4 py-2 rounded-xl text-sm sm:text-base font-bold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 transition-colors">
+                🧳 行李清單 ↗
+            </a>
+        </div>
+    </nav>
+
+    <!-- 主要內容容器 -->
+    <main class="max-w-3xl mx-auto px-3.5 sm:px-4 pt-6 space-y-10">
+
+        <!-- ========================================== -->
+        <!-- 區塊一：住宿與專屬停車總覽 -->
+        <!-- ========================================== -->
+        <section id="hotels" class="scroll-mt-20 space-y-4">
+            <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 shadow-sm border-l-4 border-amber-500">
+                <div class="text-sm font-bold text-amber-400 tracking-wider">ACCOMMODATIONS & PARKING</div>
+                <h2 class="text-xl sm:text-2xl font-black mt-0.5">🏨 住宿與專屬停車總覽</h2>
+            </div>
+
+            <div class="space-y-4" id="accommodation-list">
+                <!-- JS 動態生成住宿卡片 -->
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 區塊二：第一天 12/31 (四) 新竹 -> 彰化鹿港 -->
+        <!-- ========================================== -->
+        <section id="day1" class="scroll-mt-20 space-y-4">
+            <div class="bg-gradient-to-r from-blue-950 to-slate-800 text-white rounded-2xl p-4 sm:p-5 shadow-sm border-l-4 border-amber-500">
+                <div class="text-sm font-bold text-amber-400 tracking-wider">DAY 01 • 2026/12/31 (四)</div>
+                <h2 class="text-xl sm:text-2xl font-black mt-0.5">新竹 ➔ 彰化鹿港（跨年夜）</h2>
+            </div>
+
+            <!-- 氣候與注意事項 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="trip-card rounded-2xl p-4 bg-sky-50/60 border-sky-200 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-black text-sky-950 text-base">🌤️ 歷年氣候參考（彰化鹿港）</span>
+                        <a href="https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=1000702" target="_blank" rel="noopener" class="text-xs font-bold text-blue-700 underline shrink-0">中央氣象署預報 ↗</a>
+                    </div>
+                    <div id="weather-live-day1" class="bg-white/90 border border-sky-200 rounded-xl p-2.5 text-sm font-bold text-slate-800">
+                        📡 正在取得鹿港當地預報／即時氣溫...
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-700">歷年跨年夜氣溫約 <strong>14°C – 17°C</strong>，降雨機率約 10–20%。鹿港靠海夜間東北季風強、體感較冷，下車務必幫孩子加防風外套。</p>
+                </div>
+                <div class="trip-card rounded-2xl p-4 bg-amber-50/70 border-amber-200 space-y-1.5">
+                    <div class="font-black text-amber-950 text-base">⚠️ 當日重要注意事項</div>
+                    <ul class="text-sm sm:text-base text-slate-700 list-disc list-inside space-y-1">
+                        <li>跨年晚間國道車潮較多，建議<strong>出發前先買好麥當勞或摩斯</strong>在車上享用。</li>
+                        <li>抵達鹿港先開往<strong>成功路160號專屬停車場（黃色格子）</strong>停妥后再辦理入住。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 行程時間軸卡片 -->
+            <div class="space-y-3.5">
+                <div class="trip-card rounded-2xl p-4 border-l-4 border-amber-500 space-y-2">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="depart-time-badge bg-amber-500 text-slate-950 px-3.5 py-1.5 rounded-xl">⏰ 18:30 出發</span>
+                        <span class="text-sm sm:text-base font-bold bg-stone-100 text-slate-700 px-3 py-1 rounded-lg">🚗 車程約 1.5 - 2 小時（視跨年車潮）</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-black text-slate-900">新竹 ➔ 鹿港老街十三號民宿</h3>
+                    <p class="text-base text-slate-700">提前買晚餐（麥當勞或摩斯）在車上吃，直達彰化鹿港。</p>
+                </div>
+
+                <div class="trip-card rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <span class="inline-block text-xs font-black bg-indigo-100 text-indigo-900 px-2.5 py-0.5 rounded-md">🏨 入住 Check-in</span>
+                            <h3 class="text-lg sm:text-xl font-black text-slate-900">鹿港老街十三號民宿</h3>
+                            <p class="text-sm sm:text-base text-slate-600">先到專屬停車場（黃色格子）停車後辦理 check-in。</p>
+                        </div>
+                        <div id="d1-hotel-btn"></div>
+                    </div>
+                    <div class="pt-3 border-t border-stone-100 flex items-center justify-between gap-3">
+                        <div class="space-y-0.5">
+                            <div class="text-sm font-black text-amber-800">🅿️ 專屬停車場：鹿港鎮成功路160號</div>
+                            <div class="text-sm text-slate-600">停車位：黃色格子都可停放</div>
+                        </div>
+                        <div id="d1-parking-btn"></div>
+                    </div>
+                </div>
+
+                <div class="trip-card rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-black bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-md">🍴 消夜</span>
+                                <span class="text-xs font-bold text-slate-600">🚶 步行 5 - 10 分鐘</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-black text-slate-900">鹿港第一市場 & 中山路周邊（夜間攤位）</h3>
+                            <p class="text-sm sm:text-base text-slate-600">約 18:00 營業至深夜。若有體力可散步買鹹酥雞、烤玉米、木瓜牛奶、滷味等在地消夜回民宿跨年。</p>
+                        </div>
+                        <div id="d1-market-btn"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 區塊三：第二天 1/1 (五) 鹿港老街 -> 頑皮世界 -> 台南安平 -->
+        <!-- ========================================== -->
+        <section id="day2" class="scroll-mt-20 space-y-4">
+            <div class="bg-gradient-to-r from-blue-950 to-slate-800 text-white rounded-2xl p-4 sm:p-5 shadow-sm border-l-4 border-amber-500">
+                <div class="text-sm font-bold text-amber-400 tracking-wider">DAY 02 • 2027/01/01 (五) 元旦</div>
+                <h2 class="text-xl sm:text-2xl font-black mt-0.5">鹿港老街 ➔ 頑皮世界 ➔ 台南安平</h2>
+            </div>
+
+            <!-- 氣候與注意事項 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="trip-card rounded-2xl p-4 bg-sky-50/60 border-sky-200 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-black text-sky-950 text-base">☀️ 歷年氣候參考（鹿港／台南學甲）</span>
+                        <a href="https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=6701300" target="_blank" rel="noopener" class="text-xs font-bold text-blue-700 underline shrink-0">中央氣象署預報 ↗</a>
+                    </div>
+                    <div id="weather-live-day2" class="bg-white/90 border border-sky-200 rounded-xl p-2.5 text-sm font-bold text-slate-800">
+                        📡 正在取得台南學甲當地預報／即時氣溫...
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-700">歷年元旦白天晴時多雲約 <strong>18°C – 23°C</strong>，降雨機率低（約 10%）。中午太陽溫暖但傍晚降溫快，建議採洋蔥式穿法並戴防曬帽。</p>
+                </div>
+                <div class="trip-card rounded-2xl p-4 bg-amber-50/70 border-amber-200 space-y-1.5">
+                    <div class="font-black text-amber-950 text-base">⚠️ 當日重要注意事項</div>
+                    <ul class="text-sm sm:text-base text-slate-700 list-disc list-inside space-y-1">
+                        <li><strong>學童票查驗</strong>：頑皮世界 6–12 歲學童票（$430）務必出示<strong>國小健保卡</strong>。</li>
+                        <li><strong>入園第一件事</strong>：先至遊客中心確認<strong>水豚／長頸鹿互動體驗</strong>當日場次與預約名額。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 上午鹿港老街與第一市場 -->
+            <div class="trip-card rounded-2xl p-4 border-l-4 border-blue-700 space-y-2">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="depart-time-badge bg-blue-950 text-amber-300 px-3.5 py-1.5 rounded-xl">⏰ 08:00 check-out</span>
+                    <span class="text-sm sm:text-base font-bold bg-stone-100 text-slate-700 px-3 py-1 rounded-lg">🚶 步行 5 - 10 分鐘至老街與第一市場</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-black text-slate-900">鹿港老街 & 鹿港第一市場美食</h3>
+                <p class="text-base text-slate-700">退房後可先將行李放車上或寄放民宿，先到第一市場用餐、老街散步，吃完再回民宿取行李出發。</p>
+            </div>
+
+            <!-- 鹿港清單篩選器 -->
+            <div class="trip-card rounded-2xl p-4 space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-lg font-black text-slate-900">📍 鹿港景點・早餐・外帶清單</h3>
+                    <div class="flex flex-wrap gap-1.5" id="day2-filter-bar">
+                        <button onclick="filterSectionList('day2-lukang-list', 'all', this)" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-blue-950 text-white">全部</button>
+                        <button onclick="filterSectionList('day2-lukang-list', 'must', this)" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-stone-100 text-slate-700 hover:bg-stone-200">🔥 必吃/必去</button>
+                        <button onclick="filterSectionList('day2-lukang-list', 'want', this)" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-stone-100 text-slate-700 hover:bg-stone-200">💚 想去/想買</button>
+                    </div>
+                </div>
+                <div class="space-y-3" id="day2-lukang-list">
+                    <!-- JS 動態生成鹿港景點與美食 -->
+                </div>
+            </div>
+
+            <!-- 前往頑皮世界 -->
+            <div class="trip-card rounded-2xl p-4 border-l-4 border-amber-500 space-y-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="depart-time-badge bg-amber-500 text-slate-950 px-3.5 py-1.5 rounded-xl">⏰ 11:00 出發</span>
+                    <span class="text-sm sm:text-base font-bold bg-stone-100 text-slate-700 px-3 py-1 rounded-lg">🚗 車程約 1.5 小時（視元旦車潮）</span>
+                </div>
+                <div class="flex items-start justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-black bg-blue-100 text-blue-950 px-2.5 py-0.5 rounded-md">景點重點</span>
+                            <span class="text-xs font-bold text-slate-600">營業 09:00–17:00</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-black bg-stone-200 text-slate-900 px-2.5 py-0.5 rounded-md">午餐</span>
+                            <span class="text-xs font-black bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-md">⭐ 必去</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-black text-slate-900">頑皮世界野生動物園</h3>
+                        <p class="text-sm sm:text-base text-slate-700">
+                            <strong>票價</strong>：全票（12歲以上）$550、學童票（6–12歲＆出示健保卡）$430。<br>
+                            <strong>玩法重點</strong>：近距離看水豚、長頸鹿、羊駝與袋鼠（入園先至遊客中心預約互動場次）；可購遊園列車一日票（$50／人，10:00–16:00 每半小時一班不限次搭乘）；室內機械遊樂區「守護者星際訓練館」（太空飛艇、尖叫飛船、急速飛碟、旋轉飛馬、飆速飛車）。<br>
+                            <strong>午餐</strong>：園內餐廳（中餐廳、樹頂屋、漢堡速食區）。
+                        </p>
+                    </div>
+                    <div id="d2-wanpi-btn"></div>
+                </div>
+            </div>
+
+            <!-- 前往台南安平民宿（區塊一） -->
+            <div class="trip-card rounded-2xl p-4 border-l-4 border-amber-500 space-y-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="depart-time-badge bg-amber-500 text-slate-950 px-3.5 py-1.5 rounded-xl">⏰ 17:00 出發</span>
+                    <span class="text-sm sm:text-base font-bold bg-stone-100 text-slate-700 px-3 py-1 rounded-lg">🚗 車程約 1 小時</span>
+                </div>
+                <div class="flex items-start justify-between gap-3">
+                    <div class="space-y-1">
+                        <span class="inline-block text-xs font-black bg-indigo-100 text-indigo-900 px-2.5 py-0.5 rounded-md">🏨 入住 Check-in</span>
+                        <h3 class="text-lg sm:text-xl font-black text-slate-900">瑪琪雅朵民宿（安平鬧區中心）</h3>
+                        <p class="text-sm sm:text-base text-slate-600">停民宿旁私人停車場<strong>地上編號 (5)</strong>，三角錐寫「瑪琪雅朵」，<strong>離開務必把三角錐放回格子裡</strong>。</p>
+                    </div>
+                    <div id="d2-hotel-btn"></div>
+                </div>
+            </div>
+
+            <!-- 牛園火鍋－安平店（區塊二） -->
+            <div class="trip-card rounded-2xl p-4 border-l-4 border-emerald-600 space-y-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="depart-time-badge bg-emerald-700 text-white px-3.5 py-1.5 rounded-xl">⏰ 訂位 19:30</span>
+                    <span class="text-sm sm:text-base font-bold bg-stone-100 text-slate-700 px-3 py-1 rounded-lg">🚗 車程約 5 - 10 分鐘</span>
+                </div>
+                <div class="flex items-start justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-black bg-stone-200 text-slate-900 px-2.5 py-0.5 rounded-md">晚餐</span>
+                            <span class="text-xs font-black bg-emerald-600 text-white px-2.5 py-0.5 rounded-md">🔥 必吃</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-black text-slate-900">牛園火鍋－安平店</h3>
+                        <p class="text-sm sm:text-base text-slate-700">招牌牛油麻辣鍋與溫醇「九龍城港式沙嗲鍋」（不辣，適合小孩），可點鴛鴦鍋搭配溫體牛與海鮮。</p>
+                    </div>
+                    <div id="d2-dinner-btn"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 區塊四：第三天 1/2 (六) 台南安平 -> 南紡 -> 嘉義市區 -->
+        <!-- ========================================== -->
+        <section id="day3" class="scroll-mt-20 space-y-4">
+            <div class="bg-gradient-to-r from-blue-950 to-slate-800 text-white rounded-2xl p-4 sm:p-5 shadow-sm border-l-4 border-amber-500">
+                <div class="text-sm font-bold text-amber-400 tracking-wider">DAY 03 • 2027/01/02 (六)</div>
+                <h2 class="text-xl sm:text-2xl font-black mt-0.5">台南安平古蹟 ➔ 南紡購物中心 ➔ 嘉義市區</h2>
+            </div>
+
+            <!-- 氣候與注意事項 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="trip-card rounded-2xl p-4 bg-sky-50/60 border-sky-200 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-black text-sky-950 text-base">☀️ 歷年氣候參考（台南安平／嘉義市區）</span>
+                        <a href="https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=6703700" target="_blank" rel="noopener" class="text-xs font-bold text-blue-700 underline shrink-0">中央氣象署預報 ↗</a>
+                    </div>
+                    <div id="weather-live-day3" class="bg-white/90 border border-sky-200 rounded-xl p-2.5 text-sm font-bold text-slate-800">
+                        📡 正在取得台南安平當地預報／即時氣溫...
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-700">歷年安平白天晴朗約 <strong>19°C – 24°C</strong>，下午轉往嘉義市區日夜溫差大（夜晚約 <strong>15°C – 17°C</strong>），逛夜市記得帶外套。</p>
+                </div>
+                <div class="trip-card rounded-2xl p-4 bg-amber-50/70 border-amber-200 space-y-1.5">
+                    <div class="font-black text-amber-950 text-base">⚠️ 當日重要注意事項</div>
+                    <ul class="text-sm sm:text-base text-slate-700 list-disc list-inside space-y-1">
+                        <li><strong>南紡停車</strong>：東光公有地下停車場非特約<strong>無法折抵</strong>，請停館內或特約停車場。</li>
+                        <li><strong>御香屋攻略</strong>：假日排隊極長，務必先<strong>打電話預訂</strong>再直接取餐（省 20–30 分鐘）。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 退房與安平步行路線 -->
+            <div class="trip-card rounded-2xl p-4 border-l-4 border-blue-700 space-y-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="depart-time-badge bg-blue-950 text-amber-300 px-3.5 py-1.5 rounded-xl">⏰ 08:00 check-out</span>
+                    <span class="text-sm sm:text-base font-bold bg-stone-100 text-slate-700 px-3 py-1 rounded-lg">行李先放車上（記得三角錐放回 5 號格）</span>
+                </div>
+                <div class="bg-stone-50 rounded-xl p-3 border border-stone-200 text-sm sm:text-base text-slate-700 space-y-1">
+                    <div class="font-black text-slate-900">🚶 安平散步路線參考（步行 5–15 分鐘串聯）：</div>
+                    <div>民宿 ➔ 王氏魚皮（5分）｜ 民宿 ➔ 阿美深海鮮魚湯（10分）➔ 安平古堡（10分）➔ 安平樹屋（10分）➔ 回民宿（15分）</div>
+                </div>
+                <h3 class="text-lg sm:text-xl font-black text-slate-900 pt-1">安平古蹟 & 安平美食</h3>
+                <div class="pt-2 border-t border-stone-100 flex items-center justify-between gap-3">
+                    <div class="space-y-0.5">
+                        <div class="text-sm font-black text-amber-800">🅿️ 開車備用停車場</div>
+                        <div class="text-sm text-slate-600">CITY PARKING 城市車旅停車場 台南安平運河站</div>
+                    </div>
+                    <div id="d3-parking-btn"></div>
+                </div>
+            </div>
+
+            <!-- 安平景點與早餐清單 -->
+            <div class="trip-card rounded-2xl p-4 space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-lg font-black text-slate-900">🏯 安平古蹟・早餐清單</h3>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="filterSectionList('day3-anping-list', 'all', this)" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-blue-950 text-white">全部</button>
+                        <button onclick="filterSectionList('day3-anping-list', 'must', this)" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-stone-100 text-slate-700 hover:bg-stone-200">🔥 必吃/必去</button>
+                        <button onclick="filterSectionList('day3-anping-list', 'want', this)" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-stone-100 text-slate-700 hover:bg-stone-200">💚 想去</button>
+                    </div>
+                </div>
+                <div class="space-y-3" id="day3-anping-list">
+                    <!-- JS 動態生成安平景點與早餐 -->
+                </div>
+            </div>
+
+            <!-- 台南市區午餐與南紡購物中心 -->
+            <div class="trip-card rounded-2xl p-4 space-y-3.5">
+                <h3 class="text-lg font-black text-slate-900">🥤 台南市區午餐行程</h3>
+                <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200 flex items-start justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-black bg-emerald-600 text-white px-2.5 py-0.5 rounded-md">🥤 必喝</span>
+                            <span class="text-xs font-bold text-slate-600">🚗 安平出發約 15 - 20 分鐘</span>
+                        </div>
+                        <h4 class="text-lg font-black text-slate-900">老江紅茶牛奶</h4>
+                        <p class="text-sm sm:text-base text-slate-700">招牌紅茶牛奶帶獨特碳焙香，推薦搭配「紅茶牛奶 + 火腿蛋吐司」或蛋餅。</p>
+                    </div>
+                    <div id="d3-laojiang-btn"></div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200 flex items-start justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-black bg-stone-200 text-slate-900 px-2.5 py-0.5 rounded-md">午餐</span>
+                            <span class="text-xs font-black bg-emerald-600 text-white px-2.5 py-0.5 rounded-md">🔥 必吃</span>
+                            <span class="text-xs font-bold text-slate-600">🚗 車程約 5 - 10 分鐘</span>
+                        </div>
+                        <h4 class="text-lg font-black text-slate-900">文章牛肉湯 東寧旗艦店</h4>
+                        <p class="text-sm sm:text-base text-slate-700">招牌溫體牛肉湯、牛肉燥飯。</p>
+                    </div>
+                    <div id="d3-wenzhang-btn"></div>
+                </div>
+            </div>
+
+            <!-- 南紡購物中心（獨立區塊） -->
+            <div class="trip-card rounded-2xl p-4 border-l-4 border-amber-500 space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-black bg-blue-100 text-blue-950 px-2.5 py-0.5 rounded-md">購物</span>
+                            <span class="text-xs font-black bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-md">⭐ 必去</span>
+                            <span class="text-xs font-bold text-slate-600">🚶 文章牛肉湯步行 10 分鐘</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-black text-slate-900">南紡購物中心</h3>
+                        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                            <strong>停車</strong>：館內與特約假日 $50/時（<span class="text-rose-700 font-bold">東光公有地下停車場非特約無法折抵</span>）。<br>
+                            <strong>【A1 館】</strong>B1 美食街與伴手禮超市（Mia C'bon 可補貨零食飲料）、1F–4F 流行服飾與親子童裝、5F 威秀影城與主題餐廳。<br>
+                            <strong>【A2 館】</strong>B1 威秀影城／湯姆熊歡樂世界（適合國小孩子放電）、1F–3F 連鎖服飾（Uniqlo、GU、MUJI 無印良品、ABC-Mart 等齊全好逛）、4F–7F 主題餐廳。
+                        </p>
+                    </div>
+                    <div id="d3-tsmall-btn"></div>
+                </div>
+            </div>
+
+            <!-- 前往嘉義民宿（區塊一） -->
+            <div class="trip-card rounded-2xl p-4 border-l-4 border-amber-500 space-y-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="depart-time-badge bg-amber-500 text-slate-950 px-3.5 py-1.5 rounded-xl">⏰ 16:00 出發</span>
+                    <span class="text-sm sm:text-base font-bold bg-stone-100 text-slate-700 px-3 py-1 rounded-lg">🚗 車程約 1 - 1.5 小時</span>
+                </div>
+                <div class="flex items-start justify-between gap-3">
+                    <div class="space-y-1">
+                        <span class="inline-block text-xs font-black bg-indigo-100 text-indigo-900 px-2.5 py-0.5 rounded-md">🏨 入住 Check-in</span>
+                        <h3 class="text-lg sm:text-xl font-black text-slate-900">葉綠宿嘉義館．漫漫回嘉</h3>
+                        <p class="text-sm sm:text-base text-slate-600">先至櫃台確認停車場資訊（付費 $100/晚），停車後辦理 check-in。</p>
+                    </div>
+                    <div id="d3-hotel-btn"></div>
+                </div>
+            </div>
+
+            <!-- 嘉義文化路夜市（區塊二） -->
+            <div class="trip-card rounded-2xl p-4 border-l-4 border-emerald-600 space-y-2.5">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-black bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-md">🍴 晚餐／消夜</span>
+                            <span class="text-xs font-bold text-slate-600">🚶 步行 10 分鐘</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-black text-slate-900">嘉義文化路夜市</h3>
+                    </div>
+                    <div id="d3-nightmarket-btn"></div>
+                </div>
+            </div>
+
+            <!-- 文化路夜市美食清單 -->
+            <div class="trip-card rounded-2xl p-4 space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-lg font-black text-slate-900">🍢 文化路夜市晚餐／消夜・外帶／內用清單</h3>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="filterSectionList('day3-chiayi-food-list', 'all', this)" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-blue-950 text-white">全部</button>
+                        <button onclick="filterSectionList('day3-chiayi-food-list', 'must', this)" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-stone-100 text-slate-700 hover:bg-stone-200">🔥 必吃/必喝</button>
+                    </div>
+                </div>
+                <div class="space-y-3" id="day3-chiayi-food-list">
+                    <!-- JS 動態生成文化路夜市小吃 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 區塊五：第四天 1/3 (日) 嘉義市區 -> 休息站 -> 新竹 -->
+        <!-- ========================================== -->
+        <section id="day4" class="scroll-mt-20 space-y-4">
+            <div class="bg-gradient-to-r from-blue-950 to-slate-800 text-white rounded-2xl p-4 sm:p-5 shadow-sm border-l-4 border-amber-500">
+                <div class="text-sm font-bold text-amber-400 tracking-wider">DAY 04 • 2027/01/03 (日) 收假北返</div>
+                <h2 class="text-xl sm:text-2xl font-black mt-0.5">嘉義東市場 ➔ 檜意森活村 ➔ 新竹</h2>
+            </div>
+
+            <!-- 氣候與注意事項 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="trip-card rounded-2xl p-4 bg-sky-50/60 border-sky-200 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-black text-sky-950 text-base">🌤️ 歷年氣候參考（嘉義市區／北返國道）</span>
+                        <a href="https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=1002001" target="_blank" rel="noopener" class="text-xs font-bold text-blue-700 underline shrink-0">中央氣象署預報 ↗</a>
+                    </div>
+                    <div id="weather-live-day4" class="bg-white/90 border border-sky-200 rounded-xl p-2.5 text-sm font-bold text-slate-800">
+                        📡 正在取得嘉義市區當地預報／即時氣溫...
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-700">歷年嘉義早晚涼爽約 <strong>15°C – 22°C</strong>，午後北返新竹氣溫會逐漸下降（新竹約 15°C–18°C），車上備好外套與保冷袋。</p>
+                </div>
+                <div class="trip-card rounded-2xl p-4 bg-amber-50/70 border-amber-200 space-y-1.5">
+                    <div class="font-black text-amber-950 text-base">⚠️ 當日重要注意事項</div>
+                    <ul class="text-sm sm:text-base text-slate-700 list-disc list-inside space-y-1">
+                        <li><strong>阿溪雞肉飯</strong>通常早上 9 點多就賣完，想吃建議 8 點退房後優先前往。</li>
+                        <li>外帶民雄鵝肉或油飯可使用<strong>保冷袋＋環保餐具／鐵碗</strong>在國道休息站享用。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 退房與嘉義東市場 -->
+            <div class="trip-card rounded-2xl p-4 border-l-4 border-blue-700 space-y-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="depart-time-badge bg-blue-950 text-amber-300 px-3.5 py-1.5 rounded-xl">⏰ 08:00 check-out</span>
+                    <span class="text-sm sm:text-base font-bold bg-stone-100 text-slate-700 px-3 py-1 rounded-lg">🚗 車程約 5 分鐘（或步行 20 分鐘）</span>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <h3 class="text-lg sm:text-xl font-black text-slate-900">嘉義東市場 & 嘉義市區美食</h3>
+                        <p class="text-sm sm:text-base text-slate-600">退房後先將行李放到車上，前往東市場採買外帶與享用在地早餐。</p>
+                    </div>
+                    <div id="d4-market-btn"></div>
+                </div>
+            </div>
+
+            <!-- 嘉義東市場與早餐清單 -->
+            <div class="trip-card rounded-2xl p-4 space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-lg font-black text-slate-900">🍚 嘉義東市場外帶・早餐清單</h3>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="filterSectionList('day4-food-list', 'all', this)" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-blue-950 text-white">全部</button>
+                        <button onclick="filterSectionList('day4-food-list', 'must', this)" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-stone-100 text-slate-700 hover:bg-stone-200">🔥 必買</button>
+                        <button onclick="filterSectionList('day4-food-list', 'want', this)" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-stone-100 text-slate-700 hover:bg-stone-200">💚 想吃/想買</button>
+                    </div>
+                </div>
+                <div class="space-y-3" id="day4-food-list">
+                    <!-- JS 動態生成嘉義東市場美食 -->
+                </div>
+            </div>
+
+            <!-- 阿里山森林鐵路車庫園區 / 檜意森活村 -->
+            <div class="trip-card rounded-2xl p-4 border-l-4 border-amber-500 space-y-3.5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="depart-time-badge bg-amber-500 text-slate-950 px-3.5 py-1.5 rounded-xl">⏰ 10:00 出發</span>
+                    <span class="text-sm sm:text-base font-bold bg-stone-100 text-slate-700 px-3 py-1 rounded-lg">🚗 東市場出發約 5 分鐘</span>
+                </div>
+                <div class="flex items-center justify-between gap-3 bg-stone-50 p-3 rounded-xl border border-stone-200">
+                    <div>
+                        <div class="text-sm font-black text-amber-800">🅿️ 建議停車場：阿里山林業村停車場</div>
+                        <div class="text-sm text-slate-600">停好車即可輕鬆步行逛車庫園區與斜對面的檜意森活村</div>
+                    </div>
+                    <div id="d4-parking-btn"></div>
+                </div>
+                <div class="space-y-3" id="day4-spots-list">
+                    <!-- JS 動態生成車庫園區與檜意森活村 -->
+                </div>
+            </div>
+
+            <!-- 北返新竹 -->
+            <div class="trip-card rounded-2xl p-4 border-l-4 border-emerald-700 bg-emerald-50/40 space-y-2">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="depart-time-badge bg-emerald-800 text-white px-3.5 py-1.5 rounded-xl">⏰ 12:00 回程出發</span>
+                    <span class="text-sm sm:text-base font-bold bg-white text-slate-700 border border-stone-200 px-3 py-1 rounded-lg">🚗 車程約 2 - 2.5 小時</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-black text-slate-900">檜意森活村 ➔ 國道休息站午餐 ➔ 平安返回新竹</h3>
+                <p class="text-base text-slate-700">午餐可在檜意森活村內享用，或於國道休息站搭配上午外帶的東市場美食與保冷袋點心輕鬆用餐！</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部回到頂端浮動按鈕 -->
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="回到頂端" class="fixed bottom-5 right-4 z-40 bg-blue-950/90 hover:bg-blue-900 text-white p-3.5 rounded-full shadow-lg backdrop-blur-xs border border-white/15 transition-transform active:scale-90">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path></svg>
+    </button>
+
+    <script>
+        // ==========================================
+        // 1. 共用工具函式：Google Maps 導航按鈕與複製提示
+        // ==========================================
+        function createUniformMapBtn(query) {
+            const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+            return `
+                <a href="${url}" target="_blank" rel="noopener noreferrer" class="nav-map-btn" aria-label="導航至 ${query}">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <span>導航</span>
+                </a>
+            `;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = msg;
+            toast.classList.remove('opacity-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2400);
+        }
+
+        function copyBookingCode(code, label) {
+            const textarea = document.createElement('textarea');
+            textarea.value = code;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`已複製 ${label} 訂房代號：${code}`);
+            } catch (err) {
+                showToast(`訂房代號：${code}`);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // ==========================================
+        // 2. 住宿總覽資料與渲染（第 2 晚停車場不重複放導航鈕）
+        // ==========================================
+        const accommodations = [
+            {
+                night: '第 1 晚（12/31 跨年夜）',
+                name: '鹿港老街十三號民宿',
+                subtitle: '鄰近鹿港老街商圈',
+                mapQuery: '彰化鹿港 鹿港老街十三號民宿',
+                checkIn: '2026/12/31 15:00 PM',
+                checkOut: '2027/01/01 11:00 AM',
+                platform: 'Agoda',
+                code: '1766317604',
+                room: '豪華家庭房, 免費停車',
+                parkingTitle: '鹿港鎮成功路160號',
+                parkingNote: '停車位：黃色格子都可停放',
+                parkingMapQuery: '彰化縣鹿港鎮成功路160號'
+            },
+            {
+                night: '第 2 晚（1/1 元旦夜）',
+                name: '瑪琪雅朵民宿',
+                subtitle: '位於安平鬧區中心',
+                mapQuery: '台南安平 瑪琪雅朵民宿',
+                checkIn: '2027/01/01 15:00 PM',
+                checkOut: '2027/01/02 11:00 AM',
+                platform: 'Agoda',
+                code: '1766419830',
+                room: '家庭房, 免費停車',
+                parkingTitle: '民宿旁的私人停車場（與民宿同點）',
+                parkingNote: '停車位：地上編號 (5)，三角錐會寫瑪琪雅朵，離開務必把三角錐放回停車格子裡，避免其他車子停放',
+                parkingMapQuery: null
+            },
+            {
+                night: '第 3 晚（1/2 週六夜）',
+                name: '葉綠宿嘉義館．漫漫回嘉',
+                subtitle: '位於嘉義市區近文化路夜市',
+                mapQuery: '嘉義 葉綠宿嘉義館 漫漫回嘉',
+                checkIn: '2027/01/02 15:00 PM',
+                checkOut: '2027/01/03 11:00 AM',
+                platform: 'Hotels.com',
+                code: '73597509353030',
+                room: '標準四人房, 付費停車(100元/晚)',
+                parkingTitle: '至櫃台詢問，櫃台人員會引導',
+                parkingNote: '抵達後先至櫃台確認車位位置再停放',
+                parkingMapQuery: null
+            }
+        ];
+
+        function renderAccommodations() {
+            const container = document.getElementById('accommodation-list');
+            container.innerHTML = accommodations.map(acc => `
+                <div class="trip-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="space-y-1">
+                            <span class="inline-block text-xs font-black bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-md">${acc.night}</span>
+                            <h3 class="text-lg sm:text-xl font-black text-slate-900">${acc.name}</h3>
+                            <p class="text-sm text-slate-600 font-medium">${acc.subtitle}</p>
+                        </div>
+                        ${createUniformMapBtn(acc.mapQuery)}
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-stone-50 p-3 rounded-xl border border-stone-200 text-sm">
+                        <div>
+                            <span class="text-slate-500 font-bold">入住：</span>
+                            <span class="font-black text-slate-900">${acc.checkIn}</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 font-bold">退房：</span>
+                            <span class="font-black text-rose-700">${acc.checkOut}</span>
+                        </div>
+                        <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-stone-200">
+                            <div>
+                                <span class="font-bold text-slate-700">${acc.platform} 訂房代號：</span>
+                                <span class="font-black text-blue-900 select-all">${acc.code}</span>
+                                <span class="text-slate-600 ml-1">（${acc.room}）</span>
+                            </div>
+                            <button onclick="copyBookingCode('${acc.code}', '${acc.name}')" class="px-3 py-1 rounded-lg text-xs font-bold bg-white border border-stone-300 text-slate-700 hover:bg-stone-100 active:scale-95">
+                                📋 複製代號
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                        <div class="space-y-0.5">
+                            <div class="text-sm font-black text-slate-800">🅿️ 停車場：${acc.parkingTitle}</div>
+                            <div class="text-sm text-slate-600">${acc.parkingNote}</div>
+                        </div>
+                        ${acc.parkingMapQuery ? createUniformMapBtn(acc.parkingMapQuery) : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 3. 每日景點與美食清單資料與篩選渲染
+        // ==========================================
+        const day2LukangItems = [
+            { category: '景點重點', name: '鹿港老街（瑤林街、埔頭街）＆桂花巷藝術村', badge: '想去', priority: 'want', hours: '全天開放・免費參觀', desc: '紅磚巷弄平坦好走、有傳統童玩、古早味零食與彩繪建築，適合帶國小孩子慢慢散步拍照。', mapQuery: '彰化鹿港 桂花巷藝術村' },
+            { category: '景點重點', name: '鹿港天后宮', badge: '', priority: 'normal', hours: '06:00–22:00・免費參觀', desc: '可順道參拜祈求新年平安。', mapQuery: '彰化鹿港 鹿港天后宮' },
+            { category: '早餐（鹿港第一市場）', name: '蚯蚓龍山麵線糊', badge: '必吃', priority: 'must', hours: '06:00–16:00', desc: '湯底偏柴魚深色、加入蛋花與金針菇；赤肉羹切得大塊紮實，在地人日常回訪率極高。', mapQuery: '彰化鹿港 蚯蚓龍山麵線糊' },
+            { category: '早餐（鹿港第一市場）', name: '王罔麵線糊', badge: '', priority: 'normal', hours: '06:00–18:00', desc: '手工麵線搭配赤肉羹，粗細交錯、色澤較淡且綿滑好吞嚥，網路聲量與評論數最高。', mapQuery: '彰化鹿港 王罔麵線糊' },
+            { category: '早餐（鹿港第一市場）', name: '漢彬水晶餃', badge: '必吃', priority: 'must', hours: '07:00–13:00', desc: '綜合湯內有水晶餃、水丸、蒸丸、扁食燕四種手工丸餃，皮 Q 彈牙且大骨湯可免費續加。', mapQuery: '彰化鹿港 漢彬水晶餃' },
+            { category: '早餐（鹿港第一市場）', name: '生炒五味', badge: '', priority: 'normal', hours: '10:00–19:00', desc: '生炒五味羹、排骨飯、控肉飯、雞腿飯。', mapQuery: '彰化鹿港 生炒五味' },
+            { category: '點心＆冰品類（鹿港老街）', name: '鹿港傳統粉粿冰（源記）', badge: '必吃', priority: 'must', hours: '08:30–17:30', desc: '招牌三種冰（粉粿、米苔目、綠豆）。', mapQuery: '彰化鹿港 源記鹿港傳統粉粿冰' },
+            { category: '點心＆冰品類（鹿港老街）', name: '米弎豆お菓子処', badge: '想買', priority: 'want', hours: '10:30–17:00', desc: '九州現烤小判餅，現烤麻糬外皮微酥內軟，有紅豆、芝麻、抹茶、起司等口味。', mapQuery: '彰化鹿港 米弎豆お菓子処' },
+            { category: '點心＆冰品類（鹿港老街）', name: '鹿港鮮蚵捲餅&古早味紅茶冰', badge: '想買', priority: 'want', hours: '10:30–17:00', desc: '鮮蚵捲餅、蔥餅、古早味紅茶。', mapQuery: '彰化鹿港 鹿港鮮蚵捲餅' },
+            { category: '點心＆冰品類（鹿港老街）', name: '素珠芋丸', badge: '', priority: 'normal', hours: '09:00–18:30', desc: '招牌芋丸。', mapQuery: '彰化鹿港 素珠芋丸' },
+            { category: '點心＆冰品類（鹿港老街）', name: '莊豆花湯圓', badge: '', priority: 'normal', hours: '09:30–18:00', desc: '手工豆花湯圓。', mapQuery: '彰化鹿港 莊豆花湯圓' },
+            { category: '點心＆冰品類（鹿港老街）', name: '山風藍 義式冰淇淋（興業花生店）', badge: '', priority: 'normal', hours: '11:00–17:00', desc: '世界冠軍「烏龍茶之光」義式冰淇淋。', mapQuery: '彰化鹿港 山風藍 義式冰淇淋' },
+            { category: '外帶點心（鹿港老街）', name: '老成珍肉包', badge: '想買', priority: 'want', hours: '09:00–20:30', desc: '老麵發酵招牌鮮肉包、隱藏版海鮮干貝包。', mapQuery: '彰化鹿港 老成珍肉包' },
+            { category: '外帶點心（鹿港老街）', name: '丁師傅麻糬', badge: '想買', priority: 'want', hours: '09:00–18:00', desc: '外皮偏日式大福厚實口感，招牌奶酥（鮮奶＋椰仁）／紅豆／花生／芝麻麻糬。', mapQuery: '彰化鹿港 丁師傅麻糬' },
+            { category: '外帶點心（開車順路買）', name: '老龍師肉包（三民店／中山店）', badge: '', priority: 'normal', hours: '08:00–19:00', desc: '麵皮蓬鬆微甜、內餡瘦肉多汁帶香菇香氣，招牌香菇鮮肉包。', mapQuery: '彰化鹿港 老龍師肉包 三民店' },
+            { category: '外帶點心（開車順路買）', name: '阿振肉包 振味珍', badge: '', priority: 'normal', hours: '09:00–19:00', desc: '內餡較清爽，鮮肉包、鮮奶饅頭（內行人推薦）與蔥花捲評價極佳。', mapQuery: '彰化鹿港 阿振肉包' },
+            { category: '外帶點心（開車順路買）', name: '龍山手工麻糬', badge: '', priority: 'normal', hours: '08:00–18:00', desc: '傳統包餡麻糬（紅豆、花生、芝麻）。', mapQuery: '彰化鹿港 龍山手工麻糬' }
+        ];
+
+        const day3AnpingItems = [
+            { category: '景點重點', name: '安平古堡（熱蘭遮城）', badge: '必去', priority: 'must', hours: '08:30–17:10・全票$70/半票$35（KKday/Klook $63）', desc: '可看荷蘭時期古城牆遺跡、熱蘭遮博物館與登瞭望台俯瞰安平街景。', mapQuery: '台南安平 安平古堡' },
+            { category: '景點重點', name: '安平樹屋（含德記洋行）', badge: '必去', priority: 'must', hours: '08:30–17:30・全票$70/半票$35（KKday/Klook $63）', desc: '老榕樹氣根盤據倉庫加上空中木棧道，國小孩子探險感十足，裡面還有樹屋咖啡可休息。', mapQuery: '台南安平 安平樹屋' },
+            { category: '景點重點', name: '億載金城（二鯤鯓砲台）', badge: '想去', priority: 'want', hours: '08:30–17:10・全票$70/半票$35（KKday/Klook $63）', desc: '護城河與大砲台草地開闊，若時間充裕可順遊。', mapQuery: '台南安平 億載金城' },
+            { category: '早餐', name: '王氏魚皮', badge: '必吃', priority: 'must', hours: '04:00–15:00', desc: '虱目魚專賣名店：虱目魚皮湯、招牌鹹粥、香煎虱目魚肚／限量煎魚腸、肉燥飯＋肉汁油條。', mapQuery: '台南安平 王氏魚皮' },
+            { category: '早餐', name: '阿美深海鮮魚湯', badge: '必吃', priority: 'must', hours: '06:00–14:00', desc: '在地客群多：螃蟹粥／海產粥、龍膽石斑清湯／味噌湯、川燙小卷／鮮蝦、手工蝦捲、蝦仁肉絲飯。', mapQuery: '台南安平 阿美深海鮮魚湯' },
+            { category: '早餐', name: '安平老店 古早味肉粽', badge: '', priority: 'normal', hours: '06:00–14:00', desc: '南部傳統水煮肉粽與花生菜粽，淋上特製醬油膏與花生粉，再配一碗味噌湯。', mapQuery: '台南安平 安平老店古早味肉粽' },
+            { category: '早餐', name: '周氏肉粽', badge: '', priority: 'normal', hours: '07:00–12:00', desc: '古早味肉粽、菜粽與味噌湯。', mapQuery: '台南安平 周氏肉粽' },
+            { category: '早餐', name: '秋萬早點', badge: '', priority: 'normal', hours: '06:00–10:00', desc: '中式早點，手工粉漿蛋餅、燒餅油條、飯糰與豆漿。', mapQuery: '台南安平 秋萬早點' }
+        ];
+
+        const day3ChiayiFoodItems = [
+            { category: '晚餐／消夜(文化路夜市)', name: '源興御香屋', badge: '必喝', priority: 'must', hours: '文化路夜市', desc: '招牌「葡萄柚綠茶」與「香橙百香綠茶」果肉滿滿；建議先打電話預訂再直接取餐，省下 20～30 分鐘排隊。', mapQuery: '嘉義 源興御香屋 文化店' },
+            { category: '晚餐／消夜(文化路夜市)', name: '郭家雞肉飯', badge: '必吃', priority: 'must', hours: '文化路夜市', desc: '清爽雞油派（不加油蔥酥），推薦火雞肉飯 + 糯米大腸 + 粿仔湯。', mapQuery: '嘉義 郭家雞肉飯 文化店' },
+            { category: '晚餐／消夜(文化路夜市)', name: '方櫃仔滷味', badge: '必吃', priority: 'must', hours: '文化路夜市', desc: '嘉義特有的冷滷味代表。', mapQuery: '嘉義 方櫃仔滷味' },
+            { category: '晚餐／消夜(文化路夜市)', name: '黃毛ㄚ頭東山鴨頭專賣店', badge: '必吃', priority: 'must', hours: '文化路夜市', desc: '必點甜不辣、米血與鴨翅。', mapQuery: '嘉義 黃毛ㄚ頭東山鴨頭專賣店' },
+            { category: '晚餐／消夜(文化路夜市)', name: '阿娥豆漿豆花', badge: '必吃', priority: 'must', hours: '文化路夜市', desc: '用無糖／微甜豆漿取代傳統糖水，冬天晚上點一碗熱豆漿豆花配油條或花生，溫潤不甜膩。', mapQuery: '嘉義 阿娥豆漿豆花' },
+            { category: '晚餐／消夜(文化路夜市)', name: '阿樓師火雞肉飯', badge: '必吃', priority: 'must', hours: '文化路夜市', desc: '醬油微甜清爽派，不走重油蔥路線，推薦火雞肉飯、味噌湯／下水湯、紅燒豆腐。', mapQuery: '嘉義 阿樓師火雞肉飯' },
+            { category: '晚餐／消夜(文化路夜市)', name: '阿霞火雞肉飯二代店', badge: '', priority: 'normal', hours: '文化路夜市', desc: '撒上少許黑胡椒提味，火雞肉片飯／雞滷飯、紅槽豬肉、現切小菜。', mapQuery: '嘉義 阿霞火雞肉飯' },
+            { category: '晚餐／消夜(文化路夜市)', name: '林聰明沙鍋魚頭', badge: '', priority: 'normal', hours: '文化路夜市', desc: '連假內用常需久候，建議先線上或現場抽號，或直接外帶「沙鍋菜（無魚頭或魚肉版）」回飯店配飯吃，不辣超下飯。', mapQuery: '嘉義 林聰明沙鍋魚頭 中正總店' },
+            { category: '晚餐／消夜(文化路夜市)', name: '劉里長火雞肉飯', badge: '', priority: 'normal', hours: '文化路周邊', desc: '火雞肉片飯、骨仔肉湯、扁魚白菜，紅灰雞腿肉搭配白嫩雞胸肉，淋油蔥醬汁附解膩酸菜。', mapQuery: '嘉義 劉里長火雞肉飯' },
+            { category: '晚餐／消夜(文化路夜市)', name: '嘉義文化夜市-生炒螺肉', badge: '', priority: 'normal', hours: '文化路夜市', desc: '夜市人氣重口味下酒菜小吃。', mapQuery: '嘉義 文化路生炒螺肉' },
+            { category: '晚餐／消夜(文化路夜市)', name: '阿岸米糕 元創店', badge: '', priority: 'normal', hours: '文化路周邊', desc: '在地晚餐與宵夜首選，米糕 + 土魠魚羹。', mapQuery: '嘉義 阿岸米糕 元創店' }
+        ];
+
+        const day4FoodItems = [
+            { category: '早餐（東市場外帶）', name: '民雄鵝肉（東市場）', badge: '必買', priority: 'must', hours: '08:30–17:30', desc: '外帶放保冷袋，搭配環保餐具在國道休息站吃超方便。', mapQuery: '嘉義東市場 民雄鵝肉' },
+            { category: '早餐（東市場外帶）', name: '吳記油飯', badge: '想買', priority: 'want', hours: '07:00–13:30', desc: '東市場人氣古早味油飯。', mapQuery: '嘉義東市場 吳記油飯' },
+            { category: '早餐（東市場外帶）', name: '南門圓環杏仁露', badge: '想買', priority: 'want', hours: '08:00–12:00', desc: '古早味清涼甜品。', mapQuery: '嘉義 南門圓環杏仁露' },
+            { category: '早餐（東市場外帶）', name: '老胡魚翅羹・現滷豬腳/腿庫', badge: '', priority: 'normal', hours: '06:00–11:30', desc: '現滷豬腳/腿庫、各類年菜。', mapQuery: '嘉義東市場 老胡魚翅羹' },
+            { category: '早餐（東市場＆文化路周邊）', name: '珍珍海產粥蚵仔煎', badge: '', priority: 'normal', hours: '10:30–19:30', desc: '海產粥、蚵仔煎、煎虱目魚肚（與和平、嘉義人火雞肉飯地理位置相近）。', mapQuery: '嘉義 珍珍海產粥蚵仔煎' },
+            { category: '早餐（東市場＆文化路周邊）', name: '和平嘉義火雞肉飯', badge: '', priority: 'normal', hours: '07:30–17:00', desc: '緊鄰東市場周邊，雞油香氣十足、肉片大塊多汁，火雞肉片飯、豬腳／魯肉飯、苦瓜排骨湯。', mapQuery: '嘉義 和平嘉義火雞肉飯' },
+            { category: '早餐（東市場＆文化路周邊）', name: '嘉義人火雞肉飯', badge: '', priority: 'normal', hours: '05:30–14:00', desc: '垂楊路近文化路一帶，口味清爽順口、雞油香而不膩，火雞肉片飯、燙青菜／皮蛋豆腐、味噌湯。', mapQuery: '嘉義 嘉義人火雞肉飯' },
+            { category: '早餐（新光三越垂楊店周邊）', name: '阿溪雞肉飯', badge: '想吃', priority: 'want', hours: '06:00–13:30（約9點多完售）', desc: '新光三越垂楊店附近，純雞油配油蔥酥香氣十足，火雞肉片飯 + 半熟鴨蛋 + 雞翅／味噌湯，想吃建議早點出發。', mapQuery: '嘉義 阿溪雞肉飯' }
+        ];
+
+        const day4SpotsItems = [
+            { category: '景點重點', name: '阿里山森林鐵路車庫園區', badge: '必去', priority: 'must', hours: '08:00–18:00・免費參觀', desc: '展示多台退役蒸汽火車頭、柴油機車頭、檜木車廂與轉車台，非常適合帶孩子近距離看火車拍照。', mapQuery: '嘉義 阿里山森林鐵路車庫園區' },
+            { category: '景點重點', name: '檜意森活村', badge: '必去', priority: 'must', hours: '10:00–18:00・免費參觀', desc: '在車庫園區斜對面，由 20 多棟日式檜木建築群組成，有文創小店、招財貓本舖與伴手禮店（如福義軒、森咖啡等）。', mapQuery: '嘉義 檜意森活村' },
+            { category: '伴手禮採買', name: '湯城鵝行－檜意店', badge: '', priority: 'normal', hours: '11:00–18:00', desc: '鵝油專賣、嘉義必買金蔥鵝油伴手禮。', mapQuery: '嘉義 湯城鵝行 檜意店' }
+        ];
+
+        function getBadgeHtml(badge, priority) {
+            if (!badge) return '';
+            if (priority === 'must') {
+                const isSpot = badge === '必去';
+                return `<span class="text-xs font-black px-2.5 py-0.5 rounded-md ${isSpot ? 'bg-amber-400 text-slate-950' : 'bg-emerald-600 text-white'}">${isSpot ? '⭐' : '🔥'} ${badge}</span>`;
+            }
+            return `<span class="text-xs font-black px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-900 border border-teal-300">💚 ${badge}</span>`;
+        }
+
+        function renderListCards(containerId, items, filter = 'all') {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const filtered = filter === 'all' ? items : items.filter(it => it.priority === filter);
+            let lastCategory = '';
+
+            container.innerHTML = filtered.map(item => {
+                const catHeader = item.category !== lastCategory
+                    ? `<div class="text-xs sm:text-sm font-black text-blue-950 bg-blue-50/80 border border-blue-100 px-3 py-1.5 rounded-xl mt-2 first:mt-0">${item.category}</div>`
+                    : '';
+                lastCategory = item.category;
+
+                const borderStyle = item.priority === 'must'
+                    ? 'border-l-4 border-l-amber-500 bg-amber-50/30'
+                    : (item.priority === 'want' ? 'border-l-4 border-l-emerald-500 bg-emerald-50/25' : 'bg-stone-50/60');
+
+                return `
+                    ${catHeader}
+                    <div class="p-3.5 rounded-xl border border-stone-200 ${borderStyle} flex items-start justify-between gap-3">
+                        <div class="space-y-1 min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                ${getBadgeHtml(item.badge, item.priority)}
+                                <span class="text-xs font-bold text-slate-500">${item.hours}</span>
+                            </div>
+                            <h4 class="text-base sm:text-lg font-black text-slate-900 leading-snug">${item.name}</h4>
+                            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${item.desc}</p>
+                        </div>
+                        ${createUniformMapBtn(item.mapQuery)}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterSectionList(containerId, filter, btnEl) {
+            const btnGroup = btnEl.parentElement;
+            btnGroup.querySelectorAll('button').forEach(b => {
+                b.classList.remove('bg-blue-950', 'text-white');
+                b.classList.add('bg-stone-100', 'text-slate-700');
+            });
+            btnEl.classList.remove('bg-stone-100', 'text-slate-700');
+            btnEl.classList.add('bg-blue-950', 'text-white');
+
+            const map = {
+                'day2-lukang-list': day2LukangItems,
+                'day3-anping-list': day3AnpingItems,
+                'day3-chiayi-food-list': day3ChiayiFoodItems,
+                'day4-food-list': day4FoodItems,
+                'day4-spots-list': day4SpotsItems
+            };
+            renderListCards(containerId, map[containerId] || [], filter);
+        }
+
+        // ==========================================
+        // 4. 《行李清單_6.xlsx》100% 同步（5 大類、50 項細項）
+        // ==========================================
+        const luggageData = [
+            {
+                id: 'cat-docs',
+                title: '證件 & 3C 類',
+                icon: '📱',
+                items: [
+                    { text: '成人身分證、全家健保卡、駕照、行照、信用卡、現金', scopes: ['國內', '郵輪'], cond: '' },
+                    { text: '全家護照(含影本)、eSIM、信用卡、現金、外幣、兒童交通卡(日本)', scopes: ['國外', '郵輪'], cond: '' },
+                    { text: '手機、平板、無線耳機、行動電源', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '充電器、充電線、多合一充電座', scopes: ['國內', '國外', '郵輪'], cond: '' }
+                ]
+            },
+            {
+                id: 'cat-clothes',
+                title: '服飾類',
+                icon: '👕',
+                items: [
+                    { text: '內衣/晚安內衣(媽)、內褲、襪子', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '上衣：短袖 or 薄長袖 or 發熱衣+毛衣/厚外衣', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '下褲：短褲/裙 or 長褲/裙 or 毛裙', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '外套：連帽薄外套 or 羽絨外套', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '防曬帽', scopes: ['國內', '國外', '郵輪'], cond: '夏季、冬季南部' },
+                    { text: '毛帽、毛襪、圍巾、手套、耳罩、背心', scopes: ['國內', '國外', '郵輪'], cond: '冬季' },
+                    { text: '運動鞋', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '輕便拖鞋', scopes: ['國內', '國外', '郵輪'], cond: '' }
+                ]
+            },
+            {
+                id: 'cat-clean',
+                title: '清潔保養化妝類',
+                icon: '💄',
+                items: [
+                    { text: '浴巾/旅行毛巾', scopes: ['國內'], cond: '' },
+                    { text: '清潔：牙刷、牙膏、洗髮精、潤髮乳、沐浴乳、泡澡包', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '臉部清潔(媽)：卸妝乳、洗面乳、擦臉巾', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '臉部保養(媽)：化妝水、精華液、眼霜、乳液/乳霜、頸霜、面膜/晚安凍膜、臉部防曬乳', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '臉部化妝(媽)：保濕噴霧、遮瑕液、粉底液/粉餅、蜜粉、眼影盤、眉筆/膏、眼線筆、口紅、粉撲/筆刷', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '頭髮(媽)：瀏海定型膠', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '身體：身體乳、身體防曬乳', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '隨身：護手霜、護唇膏', scopes: ['國內', '國外', '郵輪'], cond: '' }
+                ]
+            },
+            {
+                id: 'cat-medicine',
+                title: '藥品&保健食品類',
+                icon: '💊',
+                items: [
+                    { text: '隨身(媽)：涼涼藥膏、舒腦、驅異樂', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '隨身(爸)：非炎鉀', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '隨身(哥)：眼藥水', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '保健食品：藥盒、維他命c片', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '隨身(外傷包)：外傷藥膏、OK繃、防水貼片、酒精棉片', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '其他藥膏：美康、真好', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '藥瓶包：鼻噴劑、喉嚨噴劑、息咳寧 or 息咳液 or 必達米瑞液、勝克敏、喘解液、胃利空懸液劑、成人甘草止咳水、發燒藥水(紅+紫)、藥杯', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '藥粒包：喉片、滅咳康、塞劑、解熱藥粒', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '藥粉包：愛克痰、腸胃止瀉藥、妙利散、退燒貼片、腰痛貼布、足貼', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '耳溫槍', scopes: ['國內', '國外', '郵輪'], cond: '' }
+                ]
+            },
+            {
+                id: 'cat-daily',
+                title: '生活用品類',
+                icon: '🧻',
+                items: [
+                    { text: '水壺', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '兒童背包、零錢包', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '兒童伸縮票卡夾', scopes: ['國外', '郵輪'], cond: '' },
+                    { text: '隨身：面紙、濕紙巾(隨身+酒精)、棉花棒、牙線、指甲刀', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '口罩、眼罩', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '濕紙巾(家用)', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '鼻毛剪、痘痘夾、刮鬍刀/剃毛刀', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '髮圈/髮飾', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '購物袋、保冷袋', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '塑膠袋(裝髒衣服)、塑膠袋(裝垃圾)', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '剪刀、水果刀', scopes: ['國內', '國外', '郵輪'], cond: '' },
+                    { text: '環保餐具', scopes: ['國內', '郵輪'], cond: '' },
+                    { text: '鐵碗', scopes: ['國內'], cond: '' },
+                    { text: '曬衣架/夾、電子抽氣機、行李秤重、橡皮筋、長尾夾', scopes: ['國外'], cond: '' },
+                    { text: '萬用插頭', scopes: ['國外', '郵輪'], cond: '' },
+                    { text: '暖暖包', scopes: ['國內', '國外', '郵輪'], cond: '冬季' },
+                    { text: '泳衣、泳帽、蛙鏡', scopes: ['國內', '國外', '郵輪'], cond: '玩水' },
+                    { text: '防蚊液、止癢液', scopes: ['國內', '國外'], cond: '山林' },
+                    { text: '太陽眼鏡、折傘、手持風扇', scopes: ['國內', '國外'], cond: '夏季、冬季南部' },
+                    { text: '折傘、雨衣', scopes: ['國內', '國外'], cond: '雨季、玩水' }
+                ]
+            }
+        ];
+
+        let activeLuggageFilter = 'all';
+        let selectedContexts = new Set(['all']);
+
+        const contextOptions = [
+            { id: 'all', label: '全部顯示 (50)' },
+            { id: 'domestic', label: '國內' },
+            { id: 'abroad', label: '國外' },
+            { id: 'cruise', label: '郵輪' },
+            { id: 'summer_winter_south', label: '夏季、冬季南部' },
+            { id: 'winter', label: '冬季' },
+            { id: 'water', label: '玩水' },
+            { id: 'mountain', label: '山林' },
+            { id: 'rain_water', label: '雨季、玩水' }
+        ];
+
+        function getSavedLuggage() {
+            return JSON.parse(localStorage.getItem('lugang_tainan_chiayi_pack_v6') || '{}');
+        }
+
+        function saveLuggageState(state) {
+            localStorage.setItem('lugang_tainan_chiayi_pack_v6', JSON.stringify(state));
+        }
+
+        function renderLuggageContextBar() {
+            const bar = document.getElementById('luggage-context-bar');
+            bar.innerHTML = contextOptions.map(opt => {
+                const isActive = selectedContexts.has(opt.id);
+                return `
+                    <button onclick="toggleLuggageContext('${opt.id}')"
+                            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-colors ${isActive ? 'bg-amber-500 text-slate-950 shadow-2xs ring-2 ring-amber-600/30' : 'bg-stone-100 text-slate-700 hover:bg-stone-200'}">
+                        ${isActive && opt.id !== 'all' ? '✓ ' : ''}${opt.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function toggleLuggageContext(ctxId) {
+            if (ctxId === 'all') {
+                selectedContexts = new Set(['all']);
+            } else {
+                selectedContexts.delete('all');
+                if (selectedContexts.has(ctxId)) {
+                    selectedContexts.delete(ctxId);
+                } else {
+                    selectedContexts.add(ctxId);
+                }
+                if (selectedContexts.size === 0) {
+                    selectedContexts.add('all');
+                }
+            }
+            renderLuggageContextBar();
+            renderLuggageList();
+        }
+
+        function renderLuggageFilterBar() {
+            const bar = document.getElementById('luggage-filter-bar');
+            const buttons = [
+                { id: 'all', label: '全部分類 (5)' },
+                ...luggageData.map(c => ({ id: c.id, label: `${c.icon} ${c.title} (${c.items.length})` }))
+            ];
+            bar.innerHTML = buttons.map(btn => {
+                const isActive = activeLuggageFilter === btn.id;
+                return `
+                    <button onclick="setLuggageFilter('${btn.id}')"
+                            class="px-3.5 py-2 rounded-xl text-sm font-bold transition-colors ${isActive ? 'bg-blue-950 text-white' : 'bg-white text-slate-700 border border-stone-300 hover:bg-stone-100'}">
+                        ${btn.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setLuggageFilter(catId) {
+            activeLuggageFilter = catId;
+            renderLuggageFilterBar();
+            renderLuggageList();
+        }
+
+        function matchContext(itemObj) {
+            if (selectedContexts.has('all')) return true;
+
+            const scopeFilterMap = {
+                domestic: '國內',
+                abroad: '國外',
+                cruise: '郵輪'
+            };
+            const condFilterMap = {
+                summer_winter_south: '夏季、冬季南部',
+                winter: '冬季',
+                water: '玩水',
+                mountain: '山林',
+                rain_water: '雨季、玩水'
+            };
+
+            const activeScopes = Object.keys(scopeFilterMap)
+                .filter(k => selectedContexts.has(k))
+                .map(k => scopeFilterMap[k]);
+            const activeConds = Object.keys(condFilterMap)
+                .filter(k => selectedContexts.has(k))
+                .map(k => condFilterMap[k]);
+
+            // 複選時採用「聯集 (OR)」邏輯：符合任一已選取的旅遊方式或情境即顯示
+            const scopeMatch = activeScopes.some(s => itemObj.scopes.includes(s));
+            const condMatch = activeConds.includes(itemObj.cond);
+
+            return scopeMatch || condMatch;
+        }
+
+        function renderScopeBadges(scopes) {
+            const styleMap = {
+                '國內': 'bg-blue-100 text-blue-900 border-blue-200',
+                '國外': 'bg-purple-100 text-purple-900 border-purple-200',
+                '郵輪': 'bg-teal-100 text-teal-900 border-teal-200'
+            };
+            return scopes.map(s => `<span class="text-xs font-bold px-2 py-0.5 rounded-md border ${styleMap[s] || 'bg-slate-100 text-slate-800'}">${s}</span>`).join('');
+        }
+
+        function renderCondBadge(cond) {
+            if (!cond) return '';
+            const condStyleMap = {
+                '冬季': 'bg-sky-100 text-sky-900 border-sky-300',
+                '夏季、冬季南部': 'bg-amber-100 text-amber-950 border-amber-300',
+                '玩水': 'bg-cyan-100 text-cyan-900 border-cyan-300',
+                '山林': 'bg-emerald-100 text-emerald-900 border-emerald-300',
+                '雨季、玩水': 'bg-indigo-100 text-indigo-900 border-indigo-300'
+            };
+            return `<span class="text-xs font-black px-2 py-0.5 rounded-md border ${condStyleMap[cond] || 'bg-stone-200 text-slate-800'}">【${cond}】</span>`;
+        }
+
+        function renderLuggageList() {
+            const saved = getSavedLuggage();
+            const container = document.getElementById('luggage-container');
+            const unpackedOnly = document.getElementById('luggage-unpacked-only').checked;
+
+            let totalItems = 0;
+            let checkedItems = 0;
+
+            luggageData.forEach(cat => {
+                cat.items.forEach((itemObj, idx) => {
+                    if (matchContext(itemObj)) {
+                        totalItems++;
+                        if (saved[`${cat.id}-${idx}`]) checkedItems++;
+                    }
+                });
+            });
+
+            const pct = totalItems > 0 ? Math.round((checkedItems / totalItems) * 100) : 0;
+            document.getElementById('luggage-progress-text').textContent = `${checkedItems} / ${totalItems} (${pct}%)`;
+            document.getElementById('luggage-progress-bar').style.width = `${pct}%`;
+
+            const filteredCats = activeLuggageFilter === 'all'
+                ? luggageData
+                : luggageData.filter(c => c.id === activeLuggageFilter);
+
+            container.innerHTML = filteredCats.map(cat => {
+                const catContextItems = cat.items
+                    .map((itemObj, idx) => ({ itemObj, idx, key: `${cat.id}-${idx}`, isChecked: !!saved[`${cat.id}-${idx}`] }))
+                    .filter(entry => matchContext(entry.itemObj));
+
+                if (catContextItems.length === 0) return '';
+
+                const catChecked = catContextItems.filter(entry => entry.isChecked).length;
+                const displayItems = unpackedOnly
+                    ? catContextItems.filter(entry => !entry.isChecked)
+                    : catContextItems;
+
+                return `
+                    <div class="trip-card rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between border-b border-stone-100 pb-2.5">
+                            <h3 class="font-black text-slate-900 text-lg flex items-center gap-2">
+                                <span>${cat.icon}</span>
+                                <span>${cat.title}</span>
+                            </h3>
+                            <span class="text-sm font-bold px-3 py-0.5 rounded-full ${catChecked === catContextItems.length ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}">
+                                ${catChecked} / ${catContextItems.length}
+                            </span>
+                        </div>
+                        ${displayItems.length === 0 ? `
+                            <div class="text-sm text-emerald-700 font-bold py-2 text-center bg-emerald-50/70 rounded-xl">🎉 此分類項目已全部打包完成！</div>
+                        ` : `
+                            <div class="grid grid-cols-1 gap-2.5">
+                                ${displayItems.map(entry => `
+                                    <label class="flex items-start gap-3 p-3 rounded-xl border ${entry.isChecked ? 'bg-blue-50/70 border-blue-200' : 'bg-stone-50/70 border-stone-200'} cursor-pointer select-none transition-colors">
+                                        <input type="checkbox" ${entry.isChecked ? 'checked' : ''} onchange="toggleLuggageItem('${entry.key}')"
+                                               class="w-5 h-5 mt-0.5 rounded text-blue-700 focus:ring-blue-600 border-stone-300 shrink-0">
+                                        <div class="flex-1 min-w-0 space-y-1">
+                                            <div class="flex flex-wrap items-center gap-1.5">
+                                                ${renderScopeBadges(entry.itemObj.scopes)}
+                                                ${renderCondBadge(entry.itemObj.cond)}
+                                            </div>
+                                            <div class="text-base sm:text-lg leading-snug ${entry.isChecked ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${entry.itemObj.text}</div>
+                                        </div>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        `}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleLuggageItem(key) {
+            const saved = getSavedLuggage();
+            saved[key] = !saved[key];
+            saveLuggageState(saved);
+            renderLuggageList();
+        }
+
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmResetLuggage() {
+            localStorage.removeItem('lugang_tainan_chiayi_pack_v6');
+            closeResetModal();
+            renderLuggageList();
+            showToast('已重置所有行李清單勾選！');
+        }
+
+        // ==========================================
+        // 5. 頁面初始化與黏性導覽列連動
+        // ==========================================
+        // 5. 自動取得當地氣溫與預報資訊（含中央氣象署預報對照）
+        // ==========================================
+        const weatherTargets = [
+            { id: 'weather-live-day1', city: '彰化鹿港', date: '2026-12-31', lat: 24.0569, lon: 120.4354, cwaUrl: 'https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=1000702' },
+            { id: 'weather-live-day2', city: '台南學甲', date: '2027-01-01', lat: 23.2325, lon: 120.1806, cwaUrl: 'https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=6701300' },
+            { id: 'weather-live-day3', city: '台南安平', date: '2027-01-02', lat: 22.9997, lon: 120.1606, cwaUrl: 'https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=6703700' },
+            { id: 'weather-live-day4', city: '嘉義市區', date: '2027-01-03', lat: 23.4801, lon: 120.4491, cwaUrl: 'https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=1002001' }
+        ];
+
+        function weatherCodeToText(code) {
+            if (code === 0) return '☀️ 晴朗';
+            if (code <= 3) return '⛅ 晴時多雲';
+            if (code <= 48) return '🌫️ 有霧／多雲';
+            if (code <= 67) return '🌧️ 短暫陣雨';
+            if (code <= 82) return '🌦️ 陣雨';
+            return '⛈️ 雷陣雨';
+        }
+
+        async function loadLocalTemperatures() {
+            for (const target of weatherTargets) {
+                const el = document.getElementById(target.id);
+                if (!el) continue;
+                try {
+                    const apiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${target.lat}&longitude=${target.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=Asia%2FTaipei&forecast_days=16`;
+                    const res = await fetch(apiUrl);
+                    const data = await res.json();
+
+                    const dailyDates = data?.daily?.time || [];
+                    const idx = dailyDates.indexOf(target.date);
+
+                    if (idx !== -1) {
+                        const tMin = Math.round(data.daily.temperature_2m_min[idx]);
+                        const tMax = Math.round(data.daily.temperature_2m_max[idx]);
+                        const rain = data.daily.precipitation_probability_max?.[idx] ?? 10;
+                        const sky = weatherCodeToText(data.daily.weather_code?.[idx] ?? 1);
+                        el.innerHTML = `🌡️ <strong>${target.city}（${target.date.slice(5)} 預報）</strong>：${sky} ｜ <strong>${tMin}°C – ${tMax}°C</strong> ｜ 降雨機率 ${rain}%`;
+                    } else if (data?.current) {
+                        const curTemp = Math.round(data.current.temperature_2m);
+                        const todayMin = Math.round(data.daily.temperature_2m_min[0]);
+                        const todayMax = Math.round(data.daily.temperature_2m_max[0]);
+                        const sky = weatherCodeToText(data.current.weather_code);
+                        el.innerHTML = `🌡️ <strong>${target.city}目前即時氣溫</strong>：${sky} <strong>${curTemp}°C</strong>（今日 ${todayMin}°C–${todayMax}°C，跨年預報於出發前 7 天自動更新）`;
+                    }
+                } catch (err) {
+                    el.innerHTML = `🌡️ 請點擊右上角「<a href="${target.cwaUrl}" target="_blank" rel="noopener" class="text-blue-700 underline">中央氣象署預報</a>」查看 ${target.city} 最新氣溫`;
+                }
+            }
+        }
+
+        // ==========================================
+        // 6. 頁面初始化與黏性導覽列連動
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAccommodations();
+            loadLocalTemperatures();
+
+            // 渲染各景點與美食清單
+            renderListCards('day2-lukang-list', day2LukangItems);
+            renderListCards('day3-anping-list', day3AnpingItems);
+            renderListCards('day3-chiayi-food-list', day3ChiayiFoodItems);
+            renderListCards('day4-food-list', day4FoodItems);
+            renderListCards('day4-spots-list', day4SpotsItems);
+
+            // 綁定固定導航按鈕
+            const fixedButtons = [
+                { id: 'd1-hotel-btn', query: '彰化鹿港 鹿港老街十三號民宿' },
+                { id: 'd1-parking-btn', query: '彰化縣鹿港鎮成功路160號' },
+                { id: 'd1-market-btn', query: '彰化鹿港 鹿港第一市場' },
+                { id: 'd2-wanpi-btn', query: '台南學甲 頑皮世界野生動物園' },
+                { id: 'd2-hotel-btn', query: '台南安平 瑪琪雅朵民宿' },
+                { id: 'd2-dinner-btn', query: '台南安平 牛園火鍋安平店' },
+                { id: 'd3-parking-btn', query: 'CITY PARKING 城市車旅停車場 台南安平運河站' },
+                { id: 'd3-laojiang-btn', query: '台南 老江紅茶牛奶' },
+                { id: 'd3-wenzhang-btn', query: '台南 文章牛肉湯 東寧旗艦店' },
+                { id: 'd3-tsmall-btn', query: '台南 南紡購物中心' },
+                { id: 'd3-hotel-btn', query: '嘉義 葉綠宿嘉義館 漫漫回嘉' },
+                { id: 'd3-nightmarket-btn', query: '嘉義 文化路夜市' },
+                { id: 'd4-market-btn', query: '嘉義東市場' },
+                { id: 'd4-parking-btn', query: '嘉義 阿里山林業村停車場' }
+            ];
+
+            fixedButtons.forEach(item => {
+                const el = document.getElementById(item.id);
+                if (el) el.innerHTML = createUniformMapBtn(item.query);
+            });
+
+            // 捲動時自動更新上方分頁亮燈與水平捲動位置
+            const navPills = document.querySelectorAll('.nav-pill');
+            const sections = ['hotels', 'day1', 'day2', 'day3', 'day4'].map(id => document.getElementById(id));
+
+            window.addEventListener('scroll', () => {
+                const scrollPos = window.scrollY + 130;
+                let currentId = 'hotels';
+
+                for (const sec of sections) {
+                    if (sec && sec.offsetTop <= scrollPos) {
+                        currentId = sec.id;
+                    }
+                }
+
+                navPills.forEach(pill => {
+                    const isMatch = pill.dataset.target === currentId;
+                    if (isMatch) {
+                        pill.classList.remove('bg-white', 'text-slate-700', 'border', 'border-stone-300', 'font-bold');
+                        pill.classList.add('bg-blue-950', 'text-white', 'font-black');
+                        pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                    } else {
+                        pill.classList.remove('bg-blue-950', 'text-white', 'font-black');
+                        pill.classList.add('bg-white', 'text-slate-700', 'border', 'border-stone-300', 'font-bold');
+                    }
+                });
+            }, { passive: true });
+        });
+    </script>
+</body>
+</html>

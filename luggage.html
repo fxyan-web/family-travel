@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家庭旅遊通用行李打包清單</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        html { font-size: 18px; }
+        @media (min-width: 640px) { html { font-size: 19px; } }
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #FAF7F2;
+            color: #1E293B;
+            line-height: 1.65;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .trip-card {
+            background: #FFFFFF;
+            border: 1px solid #E5DFD5;
+            box-shadow: 0 2px 10px -2px rgba(30, 41, 59, 0.06);
+        }
+        /* 水平捲動條美化 */
+        .chip-scroll {
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #CBD5E1 transparent;
+        }
+        .chip-scroll::-webkit-scrollbar {
+            height: 5px;
+        }
+        .chip-scroll::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="pb-24">
+
+    <!-- 提示訊息 Toast -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-full shadow-xl text-base font-bold opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2 whitespace-nowrap">
+        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+        <span id="toast-msg">操作成功</span>
+    </div>
+
+    <!-- 自訂確認重置彈窗 -->
+    <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <h3 class="text-xl font-black text-slate-800">重置打包清單紀錄</h3>
+            <p class="text-sm sm:text-base text-slate-600">請選擇要清除的範圍：</p>
+            <div class="space-y-2 pt-1">
+                <button onclick="confirmResetLuggage(false)" class="w-full py-2.5 px-4 rounded-xl text-base font-bold bg-amber-500 text-slate-950 hover:bg-amber-400">
+                    僅清除勾選紀錄（保留臨時新增小物）
+                </button>
+                <button onclick="confirmResetLuggage(true)" class="w-full py-2.5 px-4 rounded-xl text-base font-bold bg-rose-600 text-white hover:bg-rose-700">
+                    全部重置（連同臨時新增小物一併清除）
+                </button>
+                <button onclick="closeResetModal()" class="w-full py-2.5 px-4 rounded-xl text-base font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    取消
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頂部導覽與標題 -->
+    <header class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-800 text-white pt-5 pb-6 px-4 shadow-md border-b-4 border-amber-500">
+        <div class="max-w-3xl mx-auto space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <a href="index.html" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-white/20 px-3.5 py-1.5 rounded-xl text-sm font-bold text-white transition-colors">
+                    <span>🏠 回旅遊首頁</span>
+                </a>
+                <a href="2026-lugang-tainan-chiayi.html" class="inline-flex items-center gap-1.5 bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400/40 px-3.5 py-1.5 rounded-xl text-sm font-bold text-amber-200 transition-colors">
+                    <span>🎆 鹿港台南嘉義行程 ➔</span>
+                </a>
+            </div>
+            <div>
+                <div class="text-xs sm:text-sm font-bold text-amber-400 tracking-wider">UNIVERSAL PACKING CHECKLIST</div>
+                <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-snug text-white mt-0.5">
+                    🧳 家庭旅遊通用行李清單
+                </h1>
+                <p class="text-blue-200 text-sm sm:text-base mt-1">
+                    膠囊化細項掃視・一鍵出遊模式・臨時小物新增・勾選自動保存
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. 黏性吸頂進度條 + 快速篩選未打包 -->
+    <div class="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-stone-300 shadow-xs">
+        <div class="max-w-3xl mx-auto px-3.5 sm:px-4 py-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-sm sm:text-base font-black text-slate-800">打包進度</span>
+                    <span id="luggage-progress-text" class="text-sm sm:text-base font-black text-blue-950 bg-blue-100 px-2.5 py-0.5 rounded-lg">0 / 96 (0%)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer select-none bg-white px-2.5 py-1.5 rounded-xl border border-stone-300 shadow-2xs">
+                        <input type="checkbox" id="luggage-unpacked-only" onchange="renderLuggageList()" class="w-4 h-4 rounded text-blue-700">
+                        <span>只看未打包</span>
+                    </label>
+                    <button onclick="openResetModal()" class="px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200">
+                        重置
+                    </button>
+                </div>
+            </div>
+            <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+                <div id="luggage-progress-bar" class="h-full bg-gradient-to-r from-blue-700 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-3xl mx-auto px-3.5 sm:px-4 pt-5 space-y-5">
+
+        <!-- 3. 一鍵出遊模式 + 細部情境複選 -->
+        <section class="trip-card rounded-2xl p-4 space-y-3.5">
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs sm:text-sm font-black text-slate-700">⚡ 一鍵套用出遊模式（自動排除不適用季節／出國項目）：</span>
+                </div>
+                <div class="flex flex-wrap gap-2" id="preset-mode-bar"></div>
+            </div>
+
+            <!-- 進階細部篩選（可展開/收合） -->
+            <div class="pt-2.5 border-t border-stone-100">
+                <button onclick="toggleAdvancedFilters()" class="w-full flex items-center justify-between text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 py-1">
+                    <span>🎯 進階：手動自訂旅遊方式與情境標籤</span>
+                    <span id="adv-filter-arrow" class="text-xs bg-stone-100 px-2 py-0.5 rounded-md">展開 ▼</span>
+                </button>
+                <div id="adv-filter-panel" class="hidden pt-2.5 space-y-2">
+                    <div class="flex flex-wrap gap-1.5" id="luggage-context-bar"></div>
+                    <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600 cursor-pointer pt-1">
+                        <input type="checkbox" id="hide-redundant-scope" checked onchange="renderLuggageList()" class="w-4 h-4 rounded text-blue-700">
+                        <span>隱藏卡片上重複的「國內／國外／郵輪」基礎標籤（讓畫面更清爽）</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 快速搜尋 + 臨時新增本次必帶小物 -->
+        <section class="trip-card rounded-2xl p-4 space-y-3">
+            <div class="space-y-2.5">
+                <!-- 搜尋欄 -->
+                <div class="relative">
+                    <input type="text" id="luggage-search-input" oninput="renderLuggageList()" placeholder="🔍 搜尋物品（例如：健保卡、耳溫槍、梳子...）"
+                           class="w-full pl-3.5 pr-9 py-2.5 rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:border-blue-600 focus:outline-none text-sm sm:text-base">
+                    <button onclick="clearSearch()" id="clear-search-btn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 font-bold text-sm px-1.5">✕</button>
+                </div>
+                <!-- 臨時新增小物（含分類選擇） -->
+                <form onsubmit="addCustomItem(event)" class="flex flex-col sm:flex-row gap-2">
+                    <select id="custom-item-cat" aria-label="選擇小物所屬分類"
+                            class="sm:w-52 px-3 py-2.5 rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:border-amber-500 focus:outline-none text-sm sm:text-base font-bold text-slate-800">
+                        <option value="cat-custom">✨ 臨時新增小物區</option>
+                        <option value="cat-docs-3c">🪪 證件/3C類</option>
+                        <option value="cat-clothes">👕 服飾類</option>
+                        <option value="cat-clean-makeup">💄 清潔/保養/化妝類</option>
+                        <option value="cat-medicine">💊 藥品/保健食品類</option>
+                        <option value="cat-daily">🧻 生活用品類</option>
+                    </select>
+                    <div class="flex flex-1 gap-2">
+                        <input type="text" id="custom-item-input" placeholder="➕ 輸入本次必帶小物（可用、分隔多項）..."
+                               class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:border-amber-500 focus:outline-none text-sm sm:text-base">
+                        <button type="submit" class="shrink-0 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-4 py-2.5 rounded-xl text-sm sm:text-base transition-colors">
+                            新增
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 分類快速切換列 -->
+        <div class="flex gap-2 pb-1 chip-scroll" id="luggage-filter-bar"></div>
+
+        <!-- 4. 行李項目分類卡片（支援折疊與單類全選） -->
+        <div class="space-y-4" id="luggage-container"></div>
+
+    </main>
+
+    <!-- 底部回到頂端浮動按鈕 -->
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="回到頂端" class="fixed bottom-5 right-4 z-40 bg-blue-950/90 hover:bg-blue-900 text-white p-3.5 rounded-full shadow-lg backdrop-blur-xs border border-white/15 transition-transform active:scale-90">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path></svg>
+    </button>
+
+    <script>
+        const STORAGE_KEY_CHECKS = 'family_luggage_checks_v11';
+        const STORAGE_KEY_CUSTOM = 'family_luggage_custom_v11';
+
+        const baseLuggageData = [
+            {
+                id: 'cat-docs-3c',
+                title: '證件/3C類',
+                icon: '🪪',
+                items: [
+                    { text: '成人身分證、全家健保卡、駕照、行照、信用卡、現金、手機、平板、行動電源、無線耳機、充電器、充電線、多合一充電座', scopes: ['國內'], conds: [], carryOn: false },
+                    { text: '全家護照、全家護照影本、信用卡、現金、外幣、兒童日本交通卡、eSIM、手機、平板、行動電源、無線耳機、充電器、充電線、多合一充電座、萬用插頭', scopes: ['國外'], conds: [], carryOn: false },
+                    { text: '成人身分證、全家護照、全家護照影本、信用卡、現金、外幣、eSIM、手機、平板、行動電源、無線耳機、充電器、充電線、多合一充電座、萬用插頭', scopes: ['郵輪'], conds: [], carryOn: false }
+                ]
+            },
+            {
+                id: 'cat-clothes',
+                title: '服飾類',
+                icon: '👕',
+                items: [
+                    { text: '貼身衣物包：內衣、晚安內衣、內褲、襪子', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '衣物包：短袖上衣、短褲/裙、長褲/裙', scopes: [], conds: ['夏季'], carryOn: false },
+                    { text: '衣物包：短袖上衣、薄長袖上衣、短褲/裙、長褲/裙', scopes: [], conds: ['春秋季/冬季南部'], carryOn: false },
+                    { text: '衣物包：發熱衣、毛衣/厚外衣、發熱褲、厚長褲/毛裙', scopes: [], conds: ['冬季', '雪地'], carryOn: false },
+                    { text: '外套：連帽薄外套', scopes: [], conds: ['夏季', '春秋季/冬季南部'], carryOn: false },
+                    { text: '外套：羽絨外套', scopes: [], conds: ['冬季', '雪地'], carryOn: false },
+                    { text: '配件：防曬帽', scopes: [], conds: ['夏季', '春秋季/冬季南部'], carryOn: false },
+                    { text: '配件：毛帽、毛襪、圍巾、手套、耳罩、背心', scopes: [], conds: ['冬季', '雪地'], carryOn: false },
+                    { text: '行走：雪靴、冰爪', scopes: [], conds: ['雪地'], carryOn: false },
+                    { text: '行走：運動鞋、輕便拖鞋', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false }
+                ]
+            },
+            {
+                id: 'cat-clean-makeup',
+                title: '清潔/保養/化妝類',
+                icon: '💄',
+                items: [
+                    { text: '備品：浴巾/旅行毛巾、牙刷、牙膏、泡澡包', scopes: ['國內'], conds: [], carryOn: false },
+                    { text: '盥洗包：洗髮精、潤髮乳、沐浴乳、洗面乳、洗手乳', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '化妝包：卸妝棉巾、擦臉巾、化妝水、精華液、眼霜、乳液/乳霜、頸霜、面膜/晚安凍膜、身體乳', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '化妝包：臉部防曬乳、保濕噴霧、遮瑕液、粉底液/粉餅、蜜粉、眼影盤、眉筆/膏、眼線筆、粉撲、筆刷、瀏海定型膠', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '隨身化妝包：口紅、戶外蜜粉、護手霜、護唇膏', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '防曬品：防曬噴霧、身體防曬乳', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false }
+                ]
+            },
+            {
+                id: 'cat-medicine',
+                title: '藥品/保健食品類',
+                icon: '💊',
+                items: [
+                    { text: '常備藥品：舒腦、驅異樂、涼涼藥膏、非炎鉀、眼藥水、保健食品、維他命c片', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '外傷包：外傷藥膏、OK繃、防水貼片、酒精棉片', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '藥瓶包：鼻噴劑、喉嚨噴劑、息咳寧 or 息咳液 or 必達米瑞液、勝克敏、喘解液、胃利空懸液劑、成人甘草止咳水、發燒藥水(紅+紫)、藥杯', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '藥粒包：喉片、滅咳康、塞劑、解熱藥粒', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '藥粉+藥膏包：愛克痰、腸胃止瀉藥、妙利散、退燒貼片、腰痛貼布、足貼、美康藥膏、真好藥膏', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '醫療器材：耳溫槍', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false }
+                ]
+            },
+            {
+                id: 'cat-daily',
+                title: '生活用品類',
+                icon: '🧻',
+                items: [
+                    { text: '外出必需品：水壺、兒童背包、兒童水壺背帶', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '兒童用品：零錢包、兒童伸縮票卡夾', scopes: ['國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '隨身衛生用品：面紙、隨身濕紙巾、酒精濕紙巾', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '隨身包：棉花棒、牙線、指甲刀', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '衛生用品：口罩、家用濕紙巾', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '化妝包：鼻毛剪、痘痘夾、刮鬍刀/剃毛刀', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '頭髮用品：梳子、髮圈/髮飾', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '睡眠用品：眼罩', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '採購用品：購物袋、保冷袋', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '生活用品：塑膠袋(裝髒衣服)、塑膠袋(裝垃圾)、剪刀', scopes: ['國內', '國外', '郵輪'], conds: [], carryOn: false },
+                    { text: '食物用品：水果刀、環保餐具、鐵碗', scopes: ['國內'], conds: [], carryOn: false },
+                    { text: '食物用品：水果刀', scopes: ['國外'], conds: [], carryOn: false },
+                    { text: '食物用品：環保餐具', scopes: ['郵輪'], conds: [], carryOn: false },
+                    { text: '其他：曬衣架/夾、洗衣粉/精、電子抽氣機、行李秤重、橡皮筋、長尾夾', scopes: ['國外'], conds: [], carryOn: false },
+                    { text: '防曬用品：太陽眼鏡、手持風扇、涼感巾、折傘', scopes: [], conds: ['夏季', '春秋季/冬季南部'], carryOn: false },
+                    { text: '保暖用品：暖暖包', scopes: [], conds: ['冬季'], carryOn: false },
+                    { text: '太陽眼鏡、暖暖包', scopes: [], conds: ['雪地'], carryOn: false },
+                    { text: '折傘、雨衣', scopes: [], conds: ['雨季'], carryOn: false },
+                    { text: '泳衣、泳帽、蛙鏡、雨衣', scopes: [], conds: ['玩水'], carryOn: false },
+                    { text: '防蚊液、止癢液', scopes: [], conds: ['山林'], carryOn: false }
+                ]
+            }
+        ];
+
+        // 1. 一鍵套用出遊模式（精準對應各項數量與情境條件）
+        const presetModes = [
+            {
+                id: 'preset-domestic-summer',
+                label: '☀️ 國內夏季',
+                scope: '國內',
+                allowedConds: ['夏季', '山林']
+            },
+            {
+                id: 'preset-domestic-water',
+                label: '🏊 國內玩水',
+                scope: '國內',
+                allowedConds: ['夏季', '玩水']
+            },
+            {
+                id: 'preset-domestic-spring-autumn-winter-south',
+                label: '🌤️ 國內春秋季/冬季南部',
+                scope: '國內',
+                allowedConds: ['春秋季/冬季南部', '山林']
+            },
+            {
+                id: 'preset-cruise-summer',
+                label: '🛳️ 郵輪夏季',
+                scope: '郵輪',
+                allowedConds: ['夏季']
+            },
+            {
+                id: 'preset-abroad-summer',
+                label: '🌴 國外夏季',
+                scope: '國外',
+                allowedConds: ['夏季']
+            },
+            {
+                id: 'preset-domestic-winter',
+                label: '🧣 國內冬季',
+                scope: '國內',
+                allowedConds: ['冬季']
+            },
+            {
+                id: 'preset-abroad-water',
+                label: '🏖️ 國外玩水',
+                scope: '國外',
+                allowedConds: ['夏季', '玩水']
+            },
+            {
+                id: 'preset-cruise-winter',
+                label: '🚢 郵輪冬季',
+                scope: '郵輪',
+                allowedConds: ['冬季']
+            },
+            {
+                id: 'preset-abroad-winter',
+                label: '❄️ 國外冬季',
+                scope: '國外',
+                allowedConds: ['冬季']
+            },
+            {
+                id: 'preset-abroad-snow',
+                label: '⛷️ 國外雪地',
+                scope: '國外',
+                allowedConds: ['雪地']
+            },
+            {
+                id: 'preset-all',
+                label: '📋 顯示全部',
+                scope: null,
+                allowedConds: null
+            }
+        ];
+
+        const advancedTagOptions = [
+            { id: 'domestic', label: '國內', type: 'scope', value: '國內' },
+            { id: 'abroad', label: '國外', type: 'scope', value: '國外' },
+            { id: 'cruise', label: '郵輪', type: 'scope', value: '郵輪' },
+            { id: 'summer', label: '夏季', type: 'cond', value: '夏季' },
+            { id: 'springAutumnWinterSouth', label: '春秋季/冬季南部', type: 'cond', value: '春秋季/冬季南部' },
+            { id: 'winter', label: '冬季', type: 'cond', value: '冬季' },
+            { id: 'snow', label: '雪地', type: 'cond', value: '雪地' },
+            { id: 'rain', label: '雨季', type: 'cond', value: '雨季' },
+            { id: 'water', label: '玩水', type: 'cond', value: '玩水' },
+            { id: 'mountain', label: '山林', type: 'cond', value: '山林' }
+        ];
+
+        let activePresetId = 'preset-domestic-spring-autumn-winter-south';
+        let manualSelectedTags = new Set();
+        let activeCategoryFilter = 'all';
+        let collapsedCategories = new Set();
+
+        function getSavedChecks() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY_CHECKS) || '{}');
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveChecks(state) {
+            localStorage.setItem(STORAGE_KEY_CHECKS, JSON.stringify(state));
+        }
+
+        function getCustomItems() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCustomItems(list) {
+            localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(list));
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('opacity-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2200);
+        }
+
+        function getAllCategories() {
+            const customItems = getCustomItems();
+            const cats = baseLuggageData.map(cat => {
+                const catCustom = customItems
+                    .filter(c => c.catId === cat.id)
+                    .map(c => ({
+                        text: c.text,
+                        scopes: ['國內', '國外', '郵輪'],
+                        conds: [],
+                        carryOn: false,
+                        isCustom: true,
+                        customId: c.id
+                    }));
+                return {
+                    ...cat,
+                    items: [...catCustom, ...cat.items]
+                };
+            });
+
+            const generalCustom = customItems
+                .filter(c => !c.catId || c.catId === 'cat-custom')
+                .map(c => ({
+                    text: c.text,
+                    scopes: ['國內', '國外', '郵輪'],
+                    conds: [],
+                    carryOn: false,
+                    isCustom: true,
+                    customId: c.id
+                }));
+
+            if (generalCustom.length > 0) {
+                cats.unshift({
+                    id: 'cat-custom',
+                    title: '臨時新增小物區',
+                    icon: '✨',
+                    items: generalCustom
+                });
+            }
+            return cats;
+        }
+
+        function parseSubItems(text) {
+            let groupTitle = '';
+            let bodyText = text;
+            const colonIdx = text.indexOf('：');
+            if (colonIdx !== -1) {
+                groupTitle = text.slice(0, colonIdx);
+                bodyText = text.slice(colonIdx + 1);
+            }
+            const parts = bodyText.split('、').map(s => s.trim()).filter(Boolean);
+            return { groupTitle, parts };
+        }
+
+        function renderItemContent(itemObj, itemKey, saved) {
+            const { groupTitle, parts } = parseSubItems(itemObj.text);
+            const isMainChecked = !!saved[itemKey];
+
+            if (parts.length <= 1) {
+                return `
+                    <div class="text-base sm:text-lg leading-snug ${isMainChecked ? 'line-through text-slate-400' : 'text-slate-800 font-bold'}">
+                        ${groupTitle ? `<span class="text-blue-900 font-black mr-1">${groupTitle}：</span>` : ''}${parts[0] || itemObj.text}
+                    </div>
+                `;
+            }
+
+            const chipsHtml = parts.map((part, subIdx) => {
+                const subKey = `${itemKey}-sub-${subIdx}`;
+                const subChecked = isMainChecked || !!saved[subKey];
+                return `
+                    <label onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs sm:text-sm font-bold cursor-pointer transition-colors ${subChecked ? 'bg-blue-100/70 border-blue-200 text-slate-400 line-through' : 'bg-white border-stone-300 text-slate-800 hover:border-blue-400 shadow-2xs'}">
+                        <input type="checkbox" ${subChecked ? 'checked' : ''} onchange="toggleSubLuggageItem('${itemKey}', ${subIdx}, ${parts.length})"
+                               class="w-3.5 h-3.5 rounded text-blue-700 focus:ring-blue-600 border-stone-300">
+                        <span>${part}</span>
+                    </label>
+                `;
+            }).join('');
+
+            return `
+                <div class="space-y-1.5">
+                    ${groupTitle ? `<div class="text-sm sm:text-base font-black ${isMainChecked ? 'text-slate-400 line-through' : 'text-blue-950'}">📦 ${groupTitle}（共 ${parts.length} 件）：</div>` : ''}
+                    <div class="flex flex-wrap gap-1.5 pt-0.5">${chipsHtml}</div>
+                </div>
+            `;
+        }
+
+        function matchItemByFilter(itemObj) {
+            if (itemObj.isCustom) return true;
+
+            if (activePresetId) {
+                const preset = presetModes.find(p => p.id === activePresetId);
+                if (!preset || preset.id === 'preset-all') return true;
+
+                const validScopes = [preset.scope, ...(preset.extraScopes || [])];
+                const hasScope = itemObj.scopes.some(s => validScopes.includes(s));
+                const hasAllowedCond = itemObj.conds.some(c => preset.allowedConds.includes(c));
+                const isCarryOnOnly = itemObj.scopes.length === 0 && itemObj.conds.length === 0 && itemObj.carryOn;
+
+                return hasScope || hasAllowedCond || isCarryOnOnly;
+            }
+
+            if (manualSelectedTags.size === 0) return true;
+
+            for (const tagId of manualSelectedTags) {
+                const opt = advancedTagOptions.find(o => o.id === tagId);
+                if (!opt) continue;
+                if (opt.type === 'scope' && itemObj.scopes.includes(opt.value)) return true;
+                if (opt.type === 'cond' && itemObj.conds.includes(opt.value)) return true;
+                if (opt.type === 'carryOn' && itemObj.carryOn) return true;
+            }
+            return false;
+        }
+
+        function renderPresetModeBar() {
+            const bar = document.getElementById('preset-mode-bar');
+            const totalAllCount = getAllCategories().reduce((sum, cat) => sum + cat.items.length, 0);
+            bar.innerHTML = presetModes.map(mode => {
+                const isActive = activePresetId === mode.id;
+                const displayLabel = mode.id === 'preset-all' ? `${mode.label} (${totalAllCount})` : mode.label;
+                return `
+                    <button onclick="selectPresetMode('${mode.id}')"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black transition-all ${isActive ? 'bg-blue-950 text-amber-300 shadow-sm ring-2 ring-amber-400/50' : 'bg-stone-100 text-slate-700 hover:bg-stone-200'}">
+                        ${displayLabel}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectPresetMode(modeId) {
+            activePresetId = modeId;
+            manualSelectedTags.clear();
+            renderPresetModeBar();
+            renderAdvancedContextBar();
+            renderLuggageList();
+        }
+
+        function toggleAdvancedFilters() {
+            const panel = document.getElementById('adv-filter-panel');
+            const arrow = document.getElementById('adv-filter-arrow');
+            const isHidden = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden');
+            arrow.textContent = isHidden ? '收合 ▲' : '展開 ▼';
+        }
+
+        function renderAdvancedContextBar() {
+            const bar = document.getElementById('luggage-context-bar');
+            bar.innerHTML = advancedTagOptions.map(opt => {
+                const isActive = manualSelectedTags.has(opt.id);
+                return `
+                    <button onclick="toggleManualTag('${opt.id}')"
+                            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-colors ${isActive ? 'bg-amber-500 text-slate-950 ring-2 ring-amber-600/30' : 'bg-stone-100 text-slate-700 hover:bg-stone-200'}">
+                        ${isActive ? '✓ ' : ''}${opt.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function toggleManualTag(tagId) {
+            activePresetId = null;
+            if (manualSelectedTags.has(tagId)) {
+                manualSelectedTags.delete(tagId);
+            } else {
+                manualSelectedTags.add(tagId);
+            }
+            if (manualSelectedTags.size === 0) {
+                activePresetId = 'preset-all';
+            }
+            renderPresetModeBar();
+            renderAdvancedContextBar();
+            renderLuggageList();
+        }
+
+        function renderLuggageFilterBar() {
+            const bar = document.getElementById('luggage-filter-bar');
+            const cats = getAllCategories();
+            const buttons = [
+                { id: 'all', label: `全部分類 (${cats.length})` },
+                ...cats.map(c => ({ id: c.id, label: `${c.icon} ${c.title}` }))
+            ];
+            bar.innerHTML = buttons.map(btn => {
+                const isActive = activeCategoryFilter === btn.id;
+                return `
+                    <button onclick="setLuggageFilter('${btn.id}')"
+                            class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${isActive ? 'bg-blue-950 text-white shadow-2xs' : 'bg-white text-slate-700 border border-stone-300 hover:bg-stone-100'}">
+                        ${btn.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setLuggageFilter(catId) {
+            activeCategoryFilter = catId;
+            renderLuggageFilterBar();
+            renderLuggageList();
+        }
+
+        function renderBadges(itemObj) {
+            const hideRedundant = document.getElementById('hide-redundant-scope').checked;
+            const badges = [];
+
+            if (itemObj.isCustom) {
+                badges.push(`<span class="text-xs font-black px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300">✨ 新增小物</span>`);
+            }
+            if (itemObj.carryOn) {
+                badges.push(`<span class="text-xs font-black px-2 py-0.5 rounded-md bg-rose-100 text-rose-900 border border-rose-200">🎒 隨身</span>`);
+            }
+            if (!hideRedundant && itemObj.scopes.length > 0) {
+                const scopeColors = {
+                    '國內': 'bg-blue-100 text-blue-900 border-blue-200',
+                    '國外': 'bg-purple-100 text-purple-900 border-purple-200',
+                    '郵輪': 'bg-teal-100 text-teal-900 border-teal-200',
+                    '日本': 'bg-pink-100 text-pink-900 border-pink-200'
+                };
+                itemObj.scopes.forEach(s => {
+                    badges.push(`<span class="text-xs font-bold px-2 py-0.5 rounded-md border ${scopeColors[s] || 'bg-slate-100 text-slate-800'}">${s}</span>`);
+                });
+            } else if (hideRedundant && itemObj.scopes.includes('日本')) {
+                badges.push(`<span class="text-xs font-bold px-2 py-0.5 rounded-md border bg-pink-100 text-pink-900 border-pink-200">日本</span>`);
+            }
+
+            itemObj.conds.forEach(c => {
+                badges.push(`<span class="text-xs font-black px-2 py-0.5 rounded-md bg-sky-100 text-sky-950 border border-sky-200">【${c}】</span>`);
+            });
+
+            return badges.length > 0 ? `<div class="flex flex-wrap items-center gap-1.5 mb-1">${badges.join('')}</div>` : '';
+        }
+
+        function clearSearch() {
+            document.getElementById('luggage-search-input').value = '';
+            renderLuggageList();
+        }
+
+        function renderLuggageList() {
+            const saved = getSavedChecks();
+            const container = document.getElementById('luggage-container');
+            const unpackedOnly = document.getElementById('luggage-unpacked-only').checked;
+            const searchInput = document.getElementById('luggage-search-input');
+            const keyword = searchInput.value.trim().toLowerCase();
+
+            document.getElementById('clear-search-btn').classList.toggle('hidden', keyword.length === 0);
+
+            const allCats = getAllCategories();
+            let totalVisibleItems = 0;
+            let totalCheckedItems = 0;
+
+            allCats.forEach(cat => {
+                cat.items.forEach((itemObj, idx) => {
+                    if (matchItemByFilter(itemObj)) {
+                        totalVisibleItems++;
+                        const itemKey = itemObj.isCustom ? `custom-${itemObj.customId}` : `${cat.id}-${idx}`;
+                        if (saved[itemKey]) totalCheckedItems++;
+                    }
+                });
+            });
+
+            const pct = totalVisibleItems > 0 ? Math.round((totalCheckedItems / totalVisibleItems) * 100) : 0;
+            document.getElementById('luggage-progress-text').textContent = `${totalCheckedItems} / ${totalVisibleItems} (${pct}%)`;
+            document.getElementById('luggage-progress-bar').style.width = `${pct}%`;
+
+            const targetCats = activeCategoryFilter === 'all'
+                ? allCats
+                : allCats.filter(c => c.id === activeCategoryFilter);
+
+            const htmlBlocks = targetCats.map(cat => {
+                const matchedEntries = cat.items
+                    .map((itemObj, idx) => {
+                        const itemKey = itemObj.isCustom ? `custom-${itemObj.customId}` : `${cat.id}-${idx}`;
+                        return {
+                            itemObj,
+                            idx,
+                            itemKey,
+                            isChecked: !!saved[itemKey]
+                        };
+                    })
+                    .filter(entry => {
+                        if (!matchItemByFilter(entry.itemObj)) return false;
+                        if (keyword && !entry.itemObj.text.toLowerCase().includes(keyword)) return false;
+                        return true;
+                    });
+
+                if (matchedEntries.length === 0) return '';
+
+                const catCheckedCount = matchedEntries.filter(e => e.isChecked).length;
+                const isCatDone = catCheckedCount === matchedEntries.length;
+                const isCollapsed = collapsedCategories.has(cat.id);
+
+                const displayEntries = unpackedOnly
+                    ? matchedEntries.filter(e => !e.isChecked)
+                    : matchedEntries;
+
+                const allKeysJson = JSON.stringify(matchedEntries.map(e => e.itemKey)).replace(/"/g, '&quot;');
+
+                return `
+                    <div class="trip-card rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-2.5">
+                            <button onclick="toggleCategoryCollapse('${cat.id}')" class="flex items-center gap-2 text-left font-black text-slate-900 text-lg hover:text-blue-900">
+                                <span>${cat.icon}</span>
+                                <span>${cat.title}</span>
+                                <span class="text-xs text-slate-400 font-bold">${isCollapsed ? '▶' : '▼'}</span>
+                            </button>
+                            <div class="flex items-center gap-2">
+                                <button onclick="toggleCategoryAll('${allKeysJson}', ${!isCatDone})"
+                                        class="px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors ${isCatDone ? 'bg-stone-100 text-slate-600 border-stone-200 hover:bg-stone-200' : 'bg-blue-50 text-blue-800 border-blue-200 hover:bg-blue-100'}">
+                                    ${isCatDone ? '取消全選' : '全選本類'}
+                                </button>
+                                <span class="text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-full ${isCatDone ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}">
+                                    ${isCatDone ? '✅ ' : ''}${catCheckedCount} / ${matchedEntries.length}
+                                </span>
+                            </div>
+                        </div>
+
+                        ${isCollapsed ? '' : (displayEntries.length === 0 ? `
+                            <div class="text-sm text-emerald-700 font-bold py-2.5 text-center bg-emerald-50/70 rounded-xl">🎉 此分類項目已全部打包完成！</div>
+                        ` : `
+                            <div class="grid grid-cols-1 gap-2.5">
+                                ${displayEntries.map(entry => `
+                                    <div onclick="toggleLuggageItem('${entry.itemKey}')"
+                                         class="flex items-start gap-3 p-3 rounded-xl border ${entry.isChecked ? 'bg-blue-50/60 border-blue-200' : 'bg-stone-50/70 border-stone-200 hover:border-stone-300'} cursor-pointer select-none transition-colors">
+                                        <input type="checkbox" ${entry.isChecked ? 'checked' : ''} onclick="event.stopPropagation()" onchange="toggleLuggageItem('${entry.itemKey}')"
+                                               class="w-5 h-5 mt-0.5 rounded text-blue-700 focus:ring-blue-600 border-stone-300 shrink-0 cursor-pointer">
+                                        <div class="flex-1 min-w-0">
+                                            ${renderBadges(entry.itemObj)}
+                                            ${renderItemContent(entry.itemObj, entry.itemKey, saved)}
+                                        </div>
+                                        ${entry.itemObj.isCustom ? `
+                                            <button onclick="event.stopPropagation(); deleteCustomItem('${entry.itemObj.customId}')" aria-label="刪除此新增小物"
+                                                    class="shrink-0 text-xs font-bold text-rose-600 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 px-2 py-1 rounded-lg border border-rose-200">
+                                                刪除
+                                            </button>
+                                        ` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `)}
+                    </div>
+                `;
+            }).filter(Boolean);
+
+            container.innerHTML = htmlBlocks.length > 0 ? htmlBlocks.join('') : `
+                <div class="trip-card rounded-2xl p-8 text-center space-y-2">
+                    <div class="text-2xl">🎉</div>
+                    <div class="text-base sm:text-lg font-black text-slate-800">沒有符合目前篩選條件的未打包項目！</div>
+                    <p class="text-sm text-slate-500">可嘗試取消勾選「只看未打包」，或切換其他出遊模式。</p>
+                </div>
+            `;
+        }
+
+        function toggleLuggageItem(key) {
+            const saved = getSavedChecks();
+            const nextVal = !saved[key];
+            saved[key] = nextVal;
+
+            // 同步更新該項目底下所有獨立小勾選框
+            const allCats = getAllCategories();
+            allCats.forEach(cat => {
+                cat.items.forEach((itemObj, idx) => {
+                    const itemKey = itemObj.isCustom ? `custom-${itemObj.customId}` : `${cat.id}-${idx}`;
+                    if (itemKey === key) {
+                        const { parts } = parseSubItems(itemObj.text);
+                        if (parts.length > 1) {
+                            parts.forEach((_, subIdx) => {
+                                saved[`${key}-sub-${subIdx}`] = nextVal;
+                            });
+                        }
+                    }
+                });
+            });
+
+            saveChecks(saved);
+            renderLuggageList();
+        }
+
+        function toggleSubLuggageItem(parentKey, subIdx, totalParts) {
+            const saved = getSavedChecks();
+            const subKey = `${parentKey}-sub-${subIdx}`;
+
+            if (saved[parentKey]) {
+                for (let i = 0; i < totalParts; i++) {
+                    saved[`${parentKey}-sub-${i}`] = true;
+                }
+                saved[parentKey] = false;
+            }
+
+            saved[subKey] = !saved[subKey];
+
+            let allSubChecked = true;
+            for (let i = 0; i < totalParts; i++) {
+                if (!saved[`${parentKey}-sub-${i}`]) {
+                    allSubChecked = false;
+                    break;
+                }
+            }
+            saved[parentKey] = allSubChecked;
+
+            saveChecks(saved);
+            renderLuggageList();
+        }
+
+        function toggleCategoryAll(keysJson, targetState) {
+            const keys = JSON.parse(keysJson);
+            const saved = getSavedChecks();
+            const allCats = getAllCategories();
+
+            keys.forEach(k => {
+                saved[k] = targetState;
+                allCats.forEach(cat => {
+                    cat.items.forEach((itemObj, idx) => {
+                        const itemKey = itemObj.isCustom ? `custom-${itemObj.customId}` : `${cat.id}-${idx}`;
+                        if (itemKey === k) {
+                            const { parts } = parseSubItems(itemObj.text);
+                            if (parts.length > 1) {
+                                parts.forEach((_, subIdx) => {
+                                    saved[`${k}-sub-${subIdx}`] = targetState;
+                                });
+                            }
+                        }
+                    });
+                });
+            });
+
+            saveChecks(saved);
+            renderLuggageList();
+            showToast(targetState ? '已全選本分類所有項目！' : '已取消本分類全選');
+        }
+
+        function toggleCategoryCollapse(catId) {
+            if (collapsedCategories.has(catId)) {
+                collapsedCategories.delete(catId);
+            } else {
+                collapsedCategories.add(catId);
+            }
+            renderLuggageList();
+        }
+
+        function addCustomItem(e) {
+            e.preventDefault();
+            const input = document.getElementById('custom-item-input');
+            const catSelect = document.getElementById('custom-item-cat');
+            const val = input.value.trim();
+            if (!val) return;
+
+            const catId = catSelect.value || 'cat-custom';
+            const catName = catSelect.options[catSelect.selectedIndex].text.replace(/^[^\s]+\s/, '');
+            const customItems = getCustomItems();
+            const newId = 'c_' + Date.now();
+            customItems.unshift({ id: newId, catId, text: val });
+            saveCustomItems(customItems);
+
+            input.value = '';
+            collapsedCategories.delete(catId);
+            if (activeCategoryFilter !== 'all' && activeCategoryFilter !== catId) {
+                activeCategoryFilter = catId;
+            }
+            renderPresetModeBar();
+            renderLuggageFilterBar();
+            renderLuggageList();
+            showToast(`已新增「${val}」至【${catName}】！`);
+        }
+
+        function deleteCustomItem(customId) {
+            const customItems = getCustomItems();
+            const target = customItems.find(c => c.id === customId);
+            const filtered = customItems.filter(c => c.id !== customId);
+            saveCustomItems(filtered);
+
+            const saved = getSavedChecks();
+            Object.keys(saved).forEach(k => {
+                if (k === `custom-${customId}` || k.startsWith(`custom-${customId}-sub-`)) {
+                    delete saved[k];
+                }
+            });
+            saveChecks(saved);
+
+            renderPresetModeBar();
+            renderLuggageFilterBar();
+            renderLuggageList();
+            if (target) showToast(`已刪除「${target.text}」`);
+        }
+
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmResetLuggage(clearCustom) {
+            localStorage.removeItem(STORAGE_KEY_CHECKS);
+            if (clearCustom) {
+                localStorage.removeItem(STORAGE_KEY_CUSTOM);
+            }
+            closeResetModal();
+            renderPresetModeBar();
+            renderLuggageFilterBar();
+            renderLuggageList();
+            showToast(clearCustom ? '已清除所有勾選與臨時新增小物！' : '已清除所有勾選紀錄！');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPresetModeBar();
+            renderAdvancedContextBar();
+            renderLuggageFilterBar();
+            renderLuggageList();
+        });
+    </script>
+</body>
+</html>

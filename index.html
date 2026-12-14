@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家庭旅遊隨身手札</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        html { font-size: 18px; }
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #FAF7F2;
+            color: #1E293B;
+            line-height: 1.65;
+        }
+        .trip-card {
+            background: #FFFFFF;
+            border: 1px solid #E5DFD5;
+            box-shadow: 0 4px 14px -4px rgba(30, 41, 59, 0.08);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .trip-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -4px rgba(30, 41, 59, 0.12);
+        }
+    </style>
+</head>
+<body class="pb-16">
+
+    <header class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-800 text-white pt-8 pb-9 px-4 shadow-md border-b-4 border-amber-500">
+        <div class="max-w-3xl mx-auto space-y-2">
+            <div class="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-400/40 px-3.5 py-1 rounded-full text-sm font-bold text-amber-300">
+                <span>✈️ FAMILY TRAVEL LOG</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                家庭旅遊隨身手札
+            </h1>
+            <p class="text-blue-200 text-base">
+                出遊行程表、Google 一鍵導航、氣候提醒與通用行李清單總覽
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 pt-7 space-y-8">
+
+        <!-- 常駐工具：通用行李打包清單 -->
+        <section class="space-y-3">
+            <h2 class="text-lg font-black text-slate-800 flex items-center gap-2">
+                <span>🧰 出遊常備工具</span>
+            </h2>
+            <a href="luggage.html" class="trip-card rounded-2xl p-5 flex items-center justify-between gap-4 border-l-4 border-amber-500 block">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-black bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-md">通用版・可重複使用</span>
+                    </div>
+                    <h3 class="text-xl font-black text-slate-900">🧳 家庭旅遊通用行李打包清單</h3>
+                    <p class="text-sm sm:text-base text-slate-600">清單內包含證件/3C類、服飾類、清潔/保養/化妝類、藥品/保健食品類、<span class="whitespace-nowrap">生活用品類</span>，支援 國內 / 國外 / 郵輪 / 特殊情境 的篩選。</p>
+                </div>
+                <span class="shrink-0 bg-blue-950 text-white font-bold px-4 py-2.5 rounded-xl text-sm">開啟清單 ➔</span>
+            </a>
+        </section>
+
+        <!-- 歷次旅遊行程表 -->
+        <section class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-lg font-black text-slate-800 flex items-center gap-2">
+                    <span>🗺️ 旅遊行程表列表</span>
+                </h2>
+                <span class="text-xs font-bold text-slate-500 bg-stone-200/70 px-2.5 py-1 rounded-lg">依日期新 ➔ 舊排序</span>
+            </div>
+
+            <!-- 旅遊類型與情境快速篩選列 -->
+            <div class="flex flex-wrap gap-2" id="trip-filter-bar"></div>
+
+            <!-- 行程列表容器（由 JS 依 startDate 新到舊自動排序渲染） -->
+            <div id="trip-list-container" class="space-y-3"></div>
+
+            <!-- 未來行程擴充提示卡片 -->
+            <div class="rounded-2xl p-5 border-2 border-dashed border-stone-300 bg-stone-100/60 text-slate-500 space-y-1">
+                <div class="font-black text-slate-700 text-base">➕ 未來新增出遊行程的方式：</div>
+                <p class="text-sm">下次規劃新旅遊時，只要將新的行程 HTML 檔上傳到同一個資料夾，並在下方 <code class="bg-stone-200 px-1.5 py-0.5 rounded text-slate-800">trips</code> 陣列新增一筆資料（設定 <code class="bg-stone-200 px-1.5 py-0.5 rounded text-slate-800">category</code> 為國內／國外／郵輪），首頁就會自動依日期從新到舊排列並支援篩選！</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // 旅遊行程資料（未來新增行程只要在此陣列加入一筆，畫面會自動依 startDate 新到舊排序）
+        // category 可填：'國內' | '國外' | '郵輪'
+        const trips = [
+            {
+                startDate: '2026-12-31',
+                dateLabel: '2026.12.31 – 2027.01.03',
+                category: '國內',
+                tag: '國內親子自駕・四天三夜',
+                title: '🎆 鹿港・台南・嘉義跨年四天三夜隨身行程表',
+                desc: '彰化鹿港老街、台南頑皮世界、安平古蹟、南紡購物中心、嘉義文化路夜市與檜意森活村。',
+                href: '2026-lugang-tainan-chiayi.html'
+            }
+        ];
+
+        let activeTripFilter = 'all';
+
+        const tripFilterOptions = [
+            { id: 'all', label: '📋 全部顯示' },
+            { id: '國內', label: '🚗 國內' },
+            { id: '國外', label: '✈️ 國外' },
+            { id: '郵輪', label: '🚢 郵輪' }
+        ];
+
+        function renderTripFilterBar() {
+            const bar = document.getElementById('trip-filter-bar');
+            bar.innerHTML = tripFilterOptions.map(opt => {
+                const count = trips.filter(t => opt.id === 'all' ? true : t.category === opt.id).length;
+
+                const isActive = activeTripFilter === opt.id;
+                return `
+                    <button onclick="setTripFilter('${opt.id}')"
+                            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-colors ${isActive ? 'bg-blue-950 text-amber-300 shadow-2xs ring-2 ring-amber-400/50' : 'bg-white text-slate-700 border border-stone-300 hover:bg-stone-100'}">
+                        ${opt.label} (${count})
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setTripFilter(filterId) {
+            activeTripFilter = filterId;
+            renderTripFilterBar();
+            renderTripsNewestFirst();
+        }
+
+        function renderTripsNewestFirst() {
+            const container = document.getElementById('trip-list-container');
+            const filtered = trips.filter(trip => activeTripFilter === 'all' ? true : trip.category === activeTripFilter);
+
+            const sortedTrips = [...filtered].sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
+
+            if (sortedTrips.length === 0) {
+                container.innerHTML = `
+                    <div class="trip-card rounded-2xl p-6 text-center text-slate-500 font-bold">
+                        目前尚無「${activeTripFilter}」分類的行程紀錄。
+                    </div>
+                `;
+                return;
+            }
+
+            const categoryStyleMap = {
+                '國內': 'bg-sky-100 text-sky-900',
+                '國外': 'bg-purple-100 text-purple-900',
+                '郵輪': 'bg-teal-100 text-teal-900'
+            };
+
+            container.innerHTML = sortedTrips.map(trip => `
+                <a href="${trip.href}" class="trip-card rounded-2xl p-5 flex items-center justify-between gap-4 border-l-4 border-blue-700 block">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-black bg-blue-100 text-blue-950 px-2.5 py-0.5 rounded-md">${trip.dateLabel}</span>
+                            <span class="text-xs font-black px-2.5 py-0.5 rounded-md ${categoryStyleMap[trip.category] || 'bg-stone-100 text-slate-800'}">${trip.category}</span>
+                            <span class="text-xs font-bold bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-md">${trip.tag}</span>
+                        </div>
+                        <h3 class="text-xl font-black text-slate-900">${trip.title}</h3>
+                        <p class="text-sm sm:text-base text-slate-600">${trip.desc}</p>
+                    </div>
+                    <span class="shrink-0 bg-blue-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm">查看行程 ➔</span>
+                </a>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTripFilterBar();
+            renderTripsNewestFirst();
+        });
+    </script>
+
+</body>
+</html>
