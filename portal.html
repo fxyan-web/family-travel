@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家庭旅遊隨身手札</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+    <style>
+        html { font-size: 16px; }
+        @media (min-width: 640px) { html { font-size: 17px; } }
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #FFFBF5;
+            color: #1E293B;
+            line-height: 1.65;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .trip-card {
+            background: #FFFFFF;
+            border: 1px solid #F3E5D8;
+            box-shadow: 0 2px 10px -2px rgba(154, 52, 18, 0.08);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .trip-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -4px rgba(154, 52, 18, 0.14);
+        }
+    </style>
+</head>
+<body class="pb-16">
+
+    <!-- 頂部 Hero 標題區塊 -->
+    <header class="bg-gradient-to-br from-orange-950 via-orange-800 to-amber-700 text-white pt-8 pb-9 px-4 shadow-md border-b-4 border-amber-400">
+        <div class="max-w-3xl mx-auto space-y-2">
+            <div class="text-sm font-bold text-amber-200 tracking-wider">FAMILY TRAVEL PORTAL</div>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                家庭旅遊隨身手札
+            </h1>
+            <p class="text-orange-100 text-base">
+                出遊行程表、Google 一鍵導航、氣候提醒、與通用行李清單總覽
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 pt-7 space-y-8">
+
+        <!-- 常駐工具：通用行李打包清單 -->
+        <section class="space-y-3">
+            <h2 class="text-lg font-black text-slate-800 flex items-center gap-2">
+                <span>🧰 出遊常備工具</span>
+            </h2>
+            <a href="luggage.html" class="trip-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-orange-500" target="_blank" rel="noopener noreferrer">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-black bg-orange-100 text-orange-900 px-2.5 py-0.5 rounded-md">通用版・可重複使用</span>
+                    </div>
+                    <h3 class="text-xl font-black text-slate-900">🧳 家庭旅遊行李打包清單</h3>
+                    <p class="text-sm sm:text-base text-slate-600">涵蓋證件 ／ 3C類、服飾類、清潔 ／ 保養 ／ 化妝類、藥品 ／ 保健食品類、生活用品類，支援國內 ／ 國外 ／ 郵輪 ／ 特殊情境的篩選。</p>
+                </div>
+                <span class="shrink-0 self-start sm:self-center inline-flex items-center justify-center bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap transition-colors">開啟清單 ➔</span>
+            </a>
+        </section>
+
+        <!-- 出國專用常用資訊 -->
+        <section class="space-y-3">
+            <h2 class="text-lg font-black text-slate-800 flex items-center gap-2">
+                <span>✈️ 出國專用常用資訊</span>
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- 國內接送機安排 -->
+                <div class="trip-card rounded-2xl p-4 sm:p-5 border-l-4 border-purple-500 flex flex-col justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-black bg-purple-100 text-purple-900 px-2.5 py-0.5 rounded-md">接送機安排</span>
+                        </div>
+                        <h3 class="text-xl font-black text-slate-900">🚐 國內接送機</h3>
+                        <p class="text-sm sm:text-base text-slate-700 font-medium">
+                            Line：<span class="font-black text-purple-950">清榮-車輛資源管理師</span>
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="copyText('清榮-車輛資源管理師', this)" class="inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 transition-colors">
+                            📋 複製 Line 名稱
+                        </button>
+                        <button type="button" onclick="openTransferModal()" class="inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-purple-700 hover:bg-purple-800 text-white transition-colors">
+                            📝 預約填寫模板 ➔
+                        </button>
+                    </div>
+                </div>
+
+                <!-- e-SIM 購買網站 -->
+                <a href="https://esim-ivideo.com/" target="_blank" rel="noopener noreferrer" class="trip-card rounded-2xl p-4 sm:p-5 border-l-4 border-sky-500 flex flex-col justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-black bg-sky-100 text-sky-900 px-2.5 py-0.5 rounded-md">上網必備</span>
+                        </div>
+                        <h3 class="text-xl font-black text-slate-900">📶 e-SIM 購買網站</h3>
+                        <p class="text-sm sm:text-base text-slate-600 break-all">
+                            esim-ivideo.com
+                        </p>
+                    </div>
+                    <span class="self-start inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-sky-600 hover:bg-sky-700 text-white transition-colors">
+                        前往網站 ↗
+                    </span>
+                </a>
+            </div>
+
+            <!-- 各國入境申請連結（日・韓・新・馬） -->
+            <div class="trip-card rounded-2xl p-4 sm:p-5 border-l-4 border-amber-500 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="flex flex-col items-start gap-1.5">
+                        <span class="text-xs font-black bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-md">入境申請</span>
+                        <h3 class="text-xl font-black text-slate-900">🛂 各國電子入境卡官方連結</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="openCustomsModal()" class="inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 transition-colors">
+                            📢 親子通關須知 ➔
+                        </button>
+                        <span class="text-xs font-bold text-slate-500 whitespace-nowrap">日・韓・新・馬</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a href="https://vjw-lp.digital.go.jp/zh-hant/" target="_blank" rel="noopener noreferrer" class="flex flex-col justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-stone-50 hover:bg-amber-50 border border-stone-200 hover:border-amber-300 transition-colors">
+                        <div>
+                            <div class="text-sm font-black text-slate-900">🇯🇵 日本 Visit Japan Web</div>
+                            <div class="text-xs text-slate-500">抵達前 6 小時 ~ 2 週內完成</div>
+                        </div>
+                        <span class="self-end text-xs font-bold text-amber-800 shrink-0 whitespace-nowrap">前往 ↗</span>
+                    </a>
+                    <a href="https://www.e-arrivalcard.go.kr/portal/main/index.do" target="_blank" rel="noopener noreferrer" class="flex flex-col justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-stone-50 hover:bg-amber-50 border border-stone-200 hover:border-amber-300 transition-colors">
+                        <div>
+                            <div class="text-sm font-black text-slate-900">🇰🇷 韓國 e-Arrival Card</div>
+                            <div class="text-xs text-slate-500">抵達前 3 天內（含抵達當天）完成</div>
+                        </div>
+                        <span class="self-end text-xs font-bold text-amber-800 shrink-0 whitespace-nowrap">前往 ↗</span>
+                    </a>
+                    <a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener noreferrer" class="flex flex-col justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-stone-50 hover:bg-amber-50 border border-stone-200 hover:border-amber-300 transition-colors">
+                        <div>
+                            <div class="text-sm font-black text-slate-900">🇸🇬 新加坡 SG Arrival Card</div>
+                            <div class="text-xs text-slate-500">抵達前 3 天內（含抵達當天）完成</div>
+                        </div>
+                        <span class="self-end text-xs font-bold text-amber-800 shrink-0 whitespace-nowrap">前往 ↗</span>
+                    </a>
+                    <a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener noreferrer" class="flex flex-col justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-stone-50 hover:bg-amber-50 border border-stone-200 hover:border-amber-300 transition-colors">
+                        <div>
+                            <div class="text-sm font-black text-slate-900">🇲🇾 馬來西亞 MDAC</div>
+                            <div class="text-xs text-slate-500">抵達前 3 天內（含抵達當天）完成</div>
+                        </div>
+                        <span class="self-end text-xs font-bold text-amber-800 shrink-0 whitespace-nowrap">前往 ↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 歷次旅遊行程表 -->
+        <section class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-lg font-black text-slate-800 flex items-center gap-2">
+                    <span>🗺️ 旅遊行程表列表</span>
+                </h2>
+                <span class="text-xs font-bold text-slate-500 bg-stone-200/70 px-2.5 py-1 rounded-lg">依日期新 ➔ 舊排序</span>
+            </div>
+
+            <!-- 旅遊類型與情境快速篩選列 -->
+            <div class="flex flex-wrap gap-2" id="trip-filter-bar"></div>
+
+            <!-- 行程列表容器（由 JS 依 startDate 新到舊自動排序渲染） -->
+            <div id="trip-list-container" class="space-y-3"></div>
+        </section>
+
+    </main>
+
+    <!-- 國內接送機預約模板彈窗 -->
+    <div id="transfer-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4 hidden" onclick="closeTransferModal()">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-5 shadow-2xl border border-slate-200 space-y-4 max-h-[88vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-2.5">
+                <h3 class="text-lg sm:text-xl font-black text-slate-900">🚐 國內接送機預約填寫模板</h3>
+                <button type="button" onclick="closeTransferModal()" class="text-slate-400 hover:text-slate-700 font-bold px-2 py-1">✕</button>
+            </div>
+            <p class="text-sm text-slate-600">點擊下方紅色 <span class="text-rose-600 font-bold">&lt;請輸入&gt;</span> 即可自動清除提示詞並輸入，填完再複製貼到 Line 給 <strong class="text-purple-900">清榮-車輛資源管理師</strong>：</p>
+
+            <!-- 送機模板 -->
+            <div class="bg-purple-50/60 border border-purple-200 rounded-xl p-3 sm:p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-black text-purple-950 whitespace-nowrap">🛫 送機模板</span>
+                    <button type="button" onclick="copyText(document.getElementById('transfer-dropoff-input').innerText, this)" class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 bg-purple-700 hover:bg-purple-800 text-white transition-colors">
+                        📋 複製送機
+                    </button>
+                </div>
+                <div id="transfer-dropoff-input" contenteditable="true" class="w-full text-xs sm:text-sm text-slate-800 font-sans leading-loose bg-white p-3 rounded-lg border border-purple-200 focus:border-purple-500 focus:outline-none whitespace-pre overflow-x-auto min-h-[150px]"></div>
+            </div>
+
+            <!-- 接機模板 -->
+            <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-3 sm:p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-black text-sky-950 whitespace-nowrap">🛬 接機模板</span>
+                    <button type="button" onclick="copyText(document.getElementById('transfer-pickup-input').innerText, this)" class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 bg-sky-700 hover:bg-sky-800 text-white transition-colors">
+                        📋 複製接機
+                    </button>
+                </div>
+                <div id="transfer-pickup-input" contenteditable="true" class="w-full text-xs sm:text-sm text-slate-800 font-sans leading-loose bg-white p-3 rounded-lg border border-sky-200 focus:border-sky-500 focus:outline-none whitespace-pre overflow-x-auto min-h-[150px]"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <button type="button" onclick="resetTransferTemplates()" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-500 hover:text-slate-800 hover:bg-stone-100 transition-colors">
+                    ↺ 重置預設模板
+                </button>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="copyText(document.getElementById('transfer-dropoff-input').innerText + '\n\n' + document.getElementById('transfer-pickup-input').innerText, this)" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-900 hover:bg-slate-800 text-white transition-colors">
+                        📋 複製全部
+                    </button>
+                    <button type="button" onclick="closeTransferModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-100 hover:bg-slate-200 text-slate-700">
+                        關閉
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 各國電子入境卡＆親子通關須知彈窗 -->
+    <div id="customs-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4 hidden" onclick="closeCustomsModal()">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-4 max-h-[85vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-2.5">
+                <h3 class="text-lg font-black text-slate-900">📢 各國電子入境卡＆親子通關須知</h3>
+                <button type="button" onclick="closeCustomsModal()" class="text-slate-400 hover:text-slate-700 font-bold px-2 py-1">✕</button>
+            </div>
+            <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                    <div class="font-black text-slate-900 text-sm">🇯🇵 日本（Visit Japan Web）</div>
+                    <p><strong class="text-slate-900">申報方式：</strong>可由一位家人統一線上代填，填完後每人會產生專屬 QR Code，請自行截圖保存於手機相簿，過海關時需一人一碼刷機台。</p>
+                    <p><strong class="text-slate-900">通關方式：</strong>短期觀光客無自動通關；全家皆走人工審查通道（未滿 16 歲免按指紋與拍照）。</p>
+                </div>
+                <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                    <div class="font-black text-slate-900 text-sm">🇰🇷 韓國（e-Arrival Card）</div>
+                    <p><strong class="text-slate-900">申報方式：</strong>可由一位家人統一線上代填（支援「團體申報」），資料直接與護照連線、無需掃描，可下載每個人的 PDF 確認單保存備查。</p>
+                    <p><strong class="text-slate-900">通關方式：</strong>年滿 17 歲可申請 SeS 自動通關；同行若有未滿 17 歲小孩，全家皆走人工審查通道。</p>
+                </div>
+                <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                    <div class="font-black text-slate-900 text-sm">🇸🇬 新加坡（SG Arrival Card）</div>
+                    <p><strong class="text-slate-900">申報方式：</strong>可由一位家人統一線上代填（支援「團體申報」），資料直接與護照連線，Email 會收到每個人的電子確認信（DE Number），可下載保存備查。</p>
+                    <p><strong class="text-slate-900">通關方式：</strong>年滿 6 歲可直接刷護照走自動通關閘門；未滿 6 歲需由家長陪同走人工審查通道。</p>
+                </div>
+                <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                    <div class="font-black text-slate-900 text-sm">🇲🇾 馬來西亞（MDAC）</div>
+                    <p><strong class="text-slate-900">申報方式：</strong>可由一位家人統一線上代填，資料直接與護照連線，Email 會收到每個人的 PDF 確認信，可下載保存備查。</p>
+                    <p><strong class="text-slate-900">通關方式：</strong>身高滿 120 公分可直接刷護照走自動通關閘門；未滿 120 公分需由家長陪同走人工審查通道。</p>
+                </div>
+            </div>
+            <div class="flex justify-end pt-1">
+                <button type="button" onclick="closeCustomsModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white transition-colors">
+                    我知道了
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const transferDropoffTemplate = `【送機】
+上車時間：<請輸入日期+時間>
+上車地點：新竹市東區金城一路華夏金城社區（7-ELEVEN 金鑫門市對面）
+下車地點：桃園國際機場第<請輸入>航廈
+班機編號：<請輸入>
+人數：<請輸入>大<請輸入>小（不用安全座椅）
+行李：<請輸入>個行李箱（沒有胖胖箱）`;
+
+        const transferPickupTemplate = `【接機】
+班機落地時間：<請輸入日期+時間>
+上車地點：桃園國際機場第<請輸入>航廈
+下車地點：新竹市東區金城一路華夏金城社區（7-ELEVEN 金鑫門市對面）
+班機編號：<請輸入>
+人數：<請輸入>大<請輸入>小（不用安全座椅）
+行李：<請輸入>個行李箱（沒有胖胖箱）`;
+
+        function formatTemplateHtml(text) {
+            const escaped = text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+            return escaped.replace(/&lt;請輸入[^&]*&gt;/g, match =>
+                `<span data-placeholder="true" class="text-rose-600 font-black bg-rose-50 px-1 rounded border border-rose-200 cursor-text">${match}</span>`
+            );
+        }
+
+        function bindPlaceholderClear(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container || container.dataset.clickBound === 'true') return;
+            container.dataset.clickBound = 'true';
+            container.addEventListener('click', (e) => {
+                const target = e.target.closest('span[data-placeholder="true"]');
+                if (!target) return;
+                const textNode = document.createTextNode('');
+                target.replaceWith(textNode);
+                const range = document.createRange();
+                const sel = window.getSelection();
+                range.setStart(textNode, 0);
+                range.collapse(true);
+                sel.removeAllRanges();
+                sel.addRange(range);
+            });
+        }
+
+        function resetTransferTemplates() {
+            document.getElementById('transfer-dropoff-input').innerHTML = formatTemplateHtml(transferDropoffTemplate);
+            document.getElementById('transfer-pickup-input').innerHTML = formatTemplateHtml(transferPickupTemplate);
+        }
+
+        function openTransferModal() {
+            resetTransferTemplates();
+            bindPlaceholderClear('transfer-dropoff-input');
+            bindPlaceholderClear('transfer-pickup-input');
+            const modal = document.getElementById('transfer-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTransferModal() {
+            const modal = document.getElementById('transfer-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openCustomsModal() {
+            const modal = document.getElementById('customs-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCustomsModal() {
+            const modal = document.getElementById('customs-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        const trips = [
+            {
+                startDate: '2026-12-31',
+                dateLabel: '2026 / 12 / 31 – 2027 / 01 / 03',
+                category: '國內',
+                tag: '國內親子自駕・四天三夜',
+                title: '🎆 鹿港・台南・嘉義跨年四天三夜隨身行程表',
+                desc: '彰化鹿港老街、台南頑皮世界、安平古蹟、南紡購物中心、嘉義文化路夜市與檜意森活村。',
+                href: '2026-lugang-tainan-chiayi.html'
+            }
+        ];
+
+        let activeTripFilter = 'all';
+
+        const tripFilterOptions = [
+            { id: 'all', label: '📋 全部顯示' },
+            { id: '國內', label: '🚗 國內' },
+            { id: '國外', label: '✈️ 國外' },
+            { id: '郵輪', label: '🚢 郵輪' }
+        ];
+
+        function renderTripFilterBar() {
+            const bar = document.getElementById('trip-filter-bar');
+            bar.innerHTML = tripFilterOptions.map(opt => {
+                const count = trips.filter(t => opt.id === 'all' ? true : t.category === opt.id).length;
+                const isActive = activeTripFilter === opt.id;
+                return `
+                    <button onclick="setTripFilter('${opt.id}')"
+                            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${isActive ? 'bg-orange-600 text-white shadow-2xs ring-2 ring-orange-300' : 'bg-white text-slate-700 border border-stone-300 hover:bg-orange-50'}">
+                        ${opt.label}（${count}）
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setTripFilter(filterId) {
+            activeTripFilter = filterId;
+            renderTripFilterBar();
+            renderTripsNewestFirst();
+        }
+
+        function copyText(text, btnEl) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const original = btnEl.textContent;
+                btnEl.textContent = '✅ 已複製！';
+                setTimeout(() => { btnEl.textContent = original; }, 1800);
+            } catch (err) {
+                btnEl.textContent = '請手動複製';
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function renderTripsNewestFirst() {
+            const container = document.getElementById('trip-list-container');
+            const filtered = trips.filter(trip => activeTripFilter === 'all' ? true : trip.category === activeTripFilter);
+            const sortedTrips = [...filtered].sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
+
+            if (sortedTrips.length === 0) {
+                container.innerHTML = `
+                    <div class="trip-card rounded-2xl p-6 text-center text-slate-500 font-bold">
+                        目前尚無「${activeTripFilter}」分類的行程紀錄。
+                    </div>
+                `;
+                return;
+            }
+
+            const categoryStyleMap = {
+                '國內': 'bg-sky-100 text-sky-900',
+                '國外': 'bg-purple-100 text-purple-900',
+                '郵輪': 'bg-teal-100 text-teal-900'
+            };
+
+            container.innerHTML = sortedTrips.map(trip => `
+                <a href="${trip.href}" class="trip-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-orange-600">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-black bg-orange-100 text-orange-950 px-2.5 py-0.5 rounded-md">${trip.dateLabel}</span>
+                            <span class="text-xs font-black px-2.5 py-0.5 rounded-md ${categoryStyleMap[trip.category] || 'bg-stone-100 text-slate-800'}">${trip.category}</span>
+                            <span class="text-xs font-bold bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-md">${trip.tag}</span>
+                        </div>
+                        <h3 class="text-xl font-black text-slate-900">${trip.title}</h3>
+                        <p class="text-sm sm:text-base text-slate-600">${trip.desc}</p>
+                    </div>
+                    <span class="shrink-0 self-start sm:self-center inline-flex items-center justify-center bg-orange-600 hover:bg-orange-700 text-white font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap transition-colors">查看行程 ➔</span>
+                </a>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            resetTransferTemplates();
+            renderTripFilterBar();
+            renderTripsNewestFirst();
+            bindPlaceholderClear('transfer-dropoff-input');
+            bindPlaceholderClear('transfer-pickup-input');
+        });
+    </script>
+
+
+</body></html>
